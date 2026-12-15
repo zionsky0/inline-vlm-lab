@@ -878,7 +878,7 @@
     "model_b_on_batched_idx": {
       "correct": 0.80722,
       "wrong": 0.84963,
-      "swap": 0.0
+      "swap": null
     },
     "model_b_transfer_interleaved_idx": {
       "correct": 0.79528,
@@ -894,6 +894,63 @@
       "correct": 0.81641,
       "wrong": 0.8311,
       "swap": 0.83877
+    }
+  },
+  "correct_vs_wrong_counts": {
+    "base_batched_idx": {
+      "correct": 72,
+      "wrong": 118,
+      "swap": 7
+    },
+    "base_batched_none": {
+      "correct": 52,
+      "wrong": 138,
+      "swap": 9
+    },
+    "base_interleaved_idx": {
+      "correct": 91,
+      "wrong": 99,
+      "swap": 10
+    },
+    "base_interleaved_none": {
+      "correct": 90,
+      "wrong": 100,
+      "swap": 11
+    },
+    "model_a_on_interleaved_idx": {
+      "correct": 113,
+      "wrong": 77,
+      "swap": 1
+    },
+    "model_a_on_interleaved_none": {
+      "correct": 112,
+      "wrong": 78,
+      "swap": 1
+    },
+    "model_a_transfer_batched_idx": {
+      "correct": 109,
+      "wrong": 81,
+      "swap": 5
+    },
+    "model_b_on_batched_idx": {
+      "correct": 106,
+      "wrong": 84,
+      "swap": 0
+    },
+    "model_b_transfer_interleaved_idx": {
+      "correct": 101,
+      "wrong": 89,
+      "swap": 4
+    },
+    "model_c_on_interleaved_idx": {
+      "correct": 112,
+      "wrong": 78,
+      "swap": 1
+    },
+    "model_c_on_interleaved_none": {
+      "correct": 110,
+      "wrong": 80,
+      "swap": 1
     }
   },
   "top_base_delta_layers": [

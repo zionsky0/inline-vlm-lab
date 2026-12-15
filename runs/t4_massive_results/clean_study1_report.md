@@ -35,17 +35,17 @@
 
 | Eval Job | Correct Predictions | Wrong Predictions | Attribute-Swap Errors |
 |---|---:|---:|---:|
-| `base_batched_idx` | 0.8487 | 0.8735 | 0.8735 |
-| `base_batched_none` | 0.8689 | 0.8620 | 0.8823 |
-| `base_interleaved_idx` | 0.8236 | 0.8473 | 0.8422 |
-| `base_interleaved_none` | 0.8265 | 0.8363 | 0.8405 |
-| `model_a_on_interleaved_idx` | 0.8172 | 0.8441 | 0.8566 |
-| `model_a_on_interleaved_none` | 0.8103 | 0.8289 | 0.8204 |
-| `model_a_transfer_batched_idx` | 0.8483 | 0.8798 | 0.8806 |
-| `model_b_on_batched_idx` | 0.8072 | 0.8496 | 0.0000 |
-| `model_b_transfer_interleaved_idx` | 0.7953 | 0.8326 | 0.8255 |
-| `model_c_on_interleaved_idx` | 0.8093 | 0.8432 | 0.8652 |
-| `model_c_on_interleaved_none` | 0.8164 | 0.8311 | 0.8388 |
+| `base_batched_idx` | 0.8487 (n=72) | 0.8735 (n=118) | 0.8735 (n=7) |
+| `base_batched_none` | 0.8689 (n=52) | 0.8620 (n=138) | 0.8823 (n=9) |
+| `base_interleaved_idx` | 0.8236 (n=91) | 0.8473 (n=99) | 0.8422 (n=10) |
+| `base_interleaved_none` | 0.8265 (n=90) | 0.8363 (n=100) | 0.8405 (n=11) |
+| `model_a_on_interleaved_idx` | 0.8172 (n=113) | 0.8441 (n=77) | 0.8566 (n=1) |
+| `model_a_on_interleaved_none` | 0.8103 (n=112) | 0.8289 (n=78) | 0.8204 (n=1) |
+| `model_a_transfer_batched_idx` | 0.8483 (n=109) | 0.8798 (n=81) | 0.8806 (n=5) |
+| `model_b_on_batched_idx` | 0.8072 (n=106) | 0.8496 (n=84) | — (n=0) |
+| `model_b_transfer_interleaved_idx` | 0.7953 (n=101) | 0.8326 (n=89) | 0.8255 (n=4) |
+| `model_c_on_interleaved_idx` | 0.8093 (n=112) | 0.8432 (n=78) | 0.8652 (n=1) |
+| `model_c_on_interleaved_none` | 0.8164 (n=110) | 0.8311 (n=80) | 0.8388 (n=1) |
 
 ## 3. Clean Paired McNemar Tests (Overall N=190 & Non-Saturated Compositional Subset N=100)
 

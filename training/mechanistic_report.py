@@ -29,7 +29,8 @@ def compute_mechanistic_insights(jobs: dict[str, list[dict[str, Any]]]) -> dict[
     """Extract layer-wise entropy deltas, band summaries (early/mid/late), and error correlations."""
     layer_entropy: dict[str, dict[int, list[float]]] = {}
     layer_vis_mass: dict[str, dict[int, list[float]]] = {}
-    correct_vs_wrong_ent: dict[str, dict[str, list[float]]] = {}
+    correct_vs_wrong_ent: dict[str, dict[str, float | None]] = {}
+    correct_vs_wrong_counts: dict[str, dict[str, int]] = {}
 
     for job_name, rows in jobs.items():
         le: dict[int, list[float]] = defaultdict(list)
@@ -55,8 +56,9 @@ def compute_mechanistic_insights(jobs: dict[str, list[dict[str, Any]]]) -> dict[
         layer_entropy[job_name] = {k: sum(v) / len(v) for k, v in sorted(le.items())}
         layer_vis_mass[job_name] = {k: sum(v) / len(v) for k, v in sorted(lm.items())}
         correct_vs_wrong_ent[job_name] = {
-            k: round(sum(v) / len(v), 5) if v else 0.0 for k, v in cw.items()
+            k: round(sum(v) / len(v), 5) if v else None for k, v in cw.items()
         }
+        correct_vs_wrong_counts[job_name] = {k: len(v) for k, v in cw.items()}
 
     # Find top divergence layers between base_batched_idx and base_interleaved_idx
     top_base_delta_layers: list[tuple[int, float]] = []
@@ -78,6 +80,7 @@ def compute_mechanistic_insights(jobs: dict[str, list[dict[str, Any]]]) -> dict[
         "layer_entropy": layer_entropy,
         "layer_vis_mass": layer_vis_mass,
         "correct_vs_wrong_midlate_entropy": correct_vs_wrong_ent,
+        "correct_vs_wrong_counts": correct_vs_wrong_counts,
         "top_base_delta_layers": top_base_delta_layers,
         "top_trained_delta_layers": top_trained_delta_layers,
     }
@@ -202,9 +205,16 @@ def render_clean_study1_report(exp_root: Path) -> Path:
         "| Eval Job | Correct Predictions | Wrong Predictions | Attribute-Swap Errors |",
         "|---|---:|---:|---:|",
     ]
+    cw_counts = mech["correct_vs_wrong_counts"]
+
+    def _fmt_ent(val: float | None, count: int) -> str:
+        return f"{val:.4f} (n={count})" if val is not None and count > 0 else "— (n=0)"
+
     for name, cw in mech["correct_vs_wrong_midlate_entropy"].items():
+        cnt = cw_counts[name]
         lines.append(
-            f"| `{name}` | {cw['correct']:.4f} | {cw['wrong']:.4f} | {cw['swap']:.4f} |"
+            f"| `{name}` | {_fmt_ent(cw['correct'], cnt['correct'])} | "
+            f"{_fmt_ent(cw['wrong'], cnt['wrong'])} | {_fmt_ent(cw['swap'], cnt['swap'])} |"
         )
 
     # Task-specific paired McNemar on non-saturated compositional subset (arith_chain + visual_diff, N=100)
