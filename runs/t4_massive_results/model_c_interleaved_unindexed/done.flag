@@ -1,0 +1,12 @@
+{
+  "arm": "model_c_interleaved_unindexed",
+  "layout": "interleaved",
+  "indexing": "none",
+  "config_hash": "bad3eb64a39d0ce0",
+  "trainable_params": 29933568,
+  "total_params": 2071177216,
+  "opt_steps": 151,
+  "elapsed_s": 5386.53,
+  "smoke_test": false,
+  "adapter_dir": "/content/exp_massive/model_c_interleaved_unindexed/adapter"
+}

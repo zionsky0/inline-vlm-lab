@@ -1,0 +1,243 @@
+"""Unit tests for T4 QLoRA training config, masking, 4-task curriculum, probe, suite, and analyzer."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from core.assets import AssetStore
+from core.providers.hf_probe import aggregate_attention_by_spans, classify_prediction
+from training.analyze import analyze_experiment, bootstrap_ci, exact_mcnemar_pvalue
+from training.config import PINNED_PIXELS, PINNED_TOKENS_PER_IMAGE, preset_for_arm
+from training.dataset import (
+    TASK_GENERATORS,
+    compiled_turns_to_qwen_messages,
+    generate_curriculum,
+    load_compiled_samples,
+)
+from training.masking import build_assistant_only_labels, find_visual_token_spans
+from training.suite import PRESETS, run_suite
+
+
+def test_t4_arm_presets_enforce_p0_and_p1_contracts(tmp_path: Path) -> None:
+    cfg_a = preset_for_arm(
+        "model_a_interleaved_indexed",
+        dataset_path=tmp_path / "train.jsonl",
+        data_dir=tmp_path / "data",
+        output_root=tmp_path / "out",
+    )
+    cfg_b = preset_for_arm(
+        "model_b_batched_indexed",
+        dataset_path=tmp_path / "train.jsonl",
+        data_dir=tmp_path / "data",
+        output_root=tmp_path / "out",
+    )
+    cfg_c = preset_for_arm(
+        "model_c_interleaved_unindexed",
+        dataset_path=tmp_path / "train.jsonl",
+        data_dir=tmp_path / "data",
+        output_root=tmp_path / "out",
+    )
+
+    # P0: Model B uses explicit_tags so references are unambiguous at N=2..10
+    assert cfg_a.layout == "interleaved" and cfg_a.indexing == "explicit_tags"
+    assert cfg_b.layout == "batched_prefix" and cfg_b.indexing == "explicit_tags"
+    assert cfg_c.layout == "interleaved" and cfg_c.indexing == "none"
+
+    # P0: Pinned dynamic resolution for 3070/T4 parity
+    for cfg in (cfg_a, cfg_b, cfg_c):
+        assert cfg.min_pixels == cfg.max_pixels == PINNED_PIXELS
+        assert cfg.expected_tokens_per_image == PINNED_TOKENS_PER_IMAGE
+        assert cfg.quantize == "4bit"
+        assert cfg.dtype == "fp16"
+        assert cfg.attn_implementation == "sdpa"
+        assert cfg.gradient_checkpointing is True
+        assert len(cfg.lora_target_modules) == 7
+        assert cfg.freeze_vision_encoder is True
+        assert cfg.freeze_merger is True
+
+    assert cfg_a.lora_target_modules == cfg_b.lora_target_modules == cfg_c.lora_target_modules
+
+
+def test_post_processor_assistant_loss_masking() -> None:
+    input_ids = [1, 2, 99, 99, 99, 5, 99, 99, 99, 10, 11, 12, 42, 2, 0]
+    labels = build_assistant_only_labels(
+        input_ids,
+        assistant_header_ids=[10, 11, 12],
+        pad_token_id=0,
+        image_pad_token_id=99,
+    )
+    assert labels[:12] == [-100] * 12
+    assert labels[12:14] == [42, 2]
+    assert labels[14] == -100
+
+    spans = find_visual_token_spans(input_ids, image_pad_token_id=99)
+    assert spans == [(2, 5), (6, 9)]
+
+    with pytest.raises(AssertionError, match="image_pad_token_id"):
+        build_assistant_only_labels(
+            [1, 10, 11, 12, 99, 42],
+            assistant_header_ids=[10, 11, 12],
+            image_pad_token_id=99,
+        )
+
+
+def test_classify_prediction_and_attribute_swap() -> None:
+    assert classify_prediction("4821", "4821", ["1920", "3304"]) == (True, False)
+    assert classify_prediction("The code is 1920.", "4821", ["1920", "3304"]) == (False, True)
+    assert classify_prediction("9999", "4821", ["1920", "3304"]) == (False, False)
+
+
+def test_attention_span_aggregation_sharp_vs_uniform() -> None:
+    spans = [(1, 3), (4, 6)]
+    sharp_attn = [[[0.0, 0.5, 0.5, 0.0, 0.0, 0.0]]]
+    res_sharp = aggregate_attention_by_spans(sharp_attn, spans)
+    assert res_sharp["mean_mass_per_image"] == [1.0, 0.0]
+    assert res_sharp["mean_normalized_entropy"] == 0.0
+
+    uniform_attn = [[[0.0, 0.25, 0.25, 0.0, 0.25, 0.25]]]
+    res_unif = aggregate_attention_by_spans(uniform_attn, spans)
+    assert res_unif["mean_mass_per_image"] == [0.5, 0.5]
+    assert res_unif["mean_normalized_entropy"] == pytest.approx(1.0, abs=1e-4)
+
+
+def test_four_task_curriculum_and_qwen_message_conversion(tmp_path: Path) -> None:
+    data_dir = tmp_path / "data"
+    ds_dir = tmp_path / "ds"
+    train_p, eval_p = generate_curriculum(
+        ds_dir,
+        train_samples_per_n=1,
+        eval_samples_per_n=1,
+        train_counts=[2, 4],
+        eval_counts=[4],
+        data_dir=data_dir,
+    )
+    assert train_p.is_file() and eval_p.is_file()
+
+    eval_rows = [json.loads(ln) for ln in eval_p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    seen_tasks = {r["task_type"] for r in eval_rows}
+    assert seen_tasks == set(TASK_GENERATORS.keys())
+
+    store = AssetStore(data_dir)
+    samples = load_compiled_samples(
+        eval_p,
+        layout="interleaved",
+        indexing="explicit_tags",
+        rendition_profile="max1568_rgb_q85_whitebg",
+    )
+    msgs, imgs = compiled_turns_to_qwen_messages(
+        samples[0]["compiled_turns"],
+        store,
+        "max1568_rgb_q85_whitebg",
+        assistant_answer=samples[0]["expected_answer"],
+    )
+    assert len(imgs) == 4
+    assert imgs[0].size == (448, 448)
+    assert msgs[-1]["role"] == "assistant"
+
+
+def test_suite_dry_run_and_analyzer_report(tmp_path: Path) -> None:
+    for preset_name in PRESETS:
+        plan = run_suite(preset_name=preset_name, exp_root=tmp_path / preset_name, dry_run=True)
+        assert plan["preset"] == preset_name
+        assert len(plan["eval_jobs"]) >= 4
+
+    # Test McNemar exact p-value & report generation
+    assert exact_mcnemar_pvalue(10, 0) < 0.01
+    assert exact_mcnemar_pvalue(5, 5) == 1.0
+    mean_v, lo, hi = bootstrap_ci([1.0, 1.0, 0.0, 1.0])
+    assert 0.0 <= lo <= mean_v <= hi <= 1.0
+
+    exp_root = tmp_path / "mock_exp"
+    eval_dir = exp_root / "evals"
+    eval_dir.mkdir(parents=True)
+    for job, acc_flags in [
+        ("model_a_on_interleaved_idx", [True, True, True, True]),
+        ("model_b_on_batched_idx", [True, False, False, True]),
+    ]:
+        rows = [
+            {
+                "job_name": job,
+                "sample_id": f"s{i}",
+                "task_type": "attr_swap",
+                "n_images": 4 if i < 2 else 8,
+                "permutation_seed": None,
+                "exact_match": ok,
+                "attribute_swap": not ok,
+                "mean_layer_entropy": 0.25 if ok else 0.75,
+                "layer_profile": [{"layer": 0, "entropy": 0.3, "visual_mass": 0.5}],
+            }
+            for i, ok in enumerate(acc_flags)
+        ]
+        (eval_dir / f"{job}.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+
+    report = analyze_experiment(exp_root)
+    assert report.is_file()
+    content = report.read_text(encoding="utf-8")
+    assert "Paired Statistical Tests" in content
+    assert "model_a_on_interleaved_idx" in content
+
+
+def test_colab_notebook_structure_and_drive_flush() -> None:
+    nb_path = Path("notebooks/colab_train.ipynb")
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    code_cells = [c for c in nb["cells"] if c["cell_type"] == "code"]
+    assert len(code_cells) == 3
+    cell3_src = "".join(code_cells[2]["source"])
+    assert "drive.flush_and_unmount()" in cell3_src
+    assert "runtime.unassign()" in cell3_src
+    assert cell3_src.index("drive.flush_and_unmount()") < cell3_src.index("runtime.unassign()")
+
+
+def test_v2_counterbalanced_twins_recompute_ground_truth(tmp_path: Path) -> None:
+    from training.dataset_v2 import V2_BUILDERS, generate_v2_curriculum
+    from training.suite_v2 import analyze_v2, run_v2_suite
+
+    tp, ep = generate_v2_curriculum(
+        tmp_path / "ds_v2",
+        train_per_bucket=1,
+        eval_base_per_bucket=2,
+        train_counts=[3],
+        eval_counts=[3, 5],
+        data_dir=tmp_path / "data_v2",
+    )
+    train_rows = [json.loads(l) for l in tp.read_text(encoding="utf-8").splitlines() if l.strip()]
+    eval_rows = [json.loads(l) for l in ep.read_text(encoding="utf-8").splitlines() if l.strip()]
+    assert {r["task_type"] for r in train_rows} == set(V2_BUILDERS.keys())
+    assert len(eval_rows) == 3 * 2 * 2 * 2  # 3 tasks * 2 counts * 2 base * 2 twins (orig+perm)
+
+    # Verify every twin_group_id has both 'orig' and 'perm', and at least some non-commutative twins differ in answer!
+    by_group: dict[str, dict[str, dict]] = {}
+    for r in eval_rows:
+        by_group.setdefault(r["twin_group_id"], {})[r["perm_variant"]] = r
+    assert all(set(g.keys()) == {"orig", "perm"} for g in by_group.values())
+    assert any(g["orig"]["expected_answer"] != g["perm"]["expected_answer"] for g in by_group.values())
+
+    plan = run_v2_suite(exp_root=tmp_path / "v2_dry", dry_run=True)
+    assert plan["eval_samples"] == 240
+
+    # Verify multi-seed pooled analyzer
+    mock_root = tmp_path / "v2_mock"
+    (mock_root / "evals").mkdir(parents=True)
+    for s in (42, 43, 44):
+        for prefix, ok_flag in [(f"model_a_s{s}_in", True), (f"model_b_s{s}_in", False)]:
+            rows = [
+                {
+                    "sample_id": f"s_{i}",
+                    "task_type": "svhn_arith",
+                    "n_images": 9,
+                    "exact_match": ok_flag,
+                    "attribute_swap": not ok_flag,
+                }
+                for i in range(6)
+            ]
+            (mock_root / "evals" / f"{prefix}.jsonl").write_text(
+                "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8"
+            )
+    rep = analyze_v2(mock_root)
+    txt = rep.read_text(encoding="utf-8")
+    assert "Multi-Seed Mean ± SD Summary" in txt
+    assert "Pooled 3-Seed In-Layout" in txt
+
