@@ -241,3 +241,47 @@ def test_v2_counterbalanced_twins_recompute_ground_truth(tmp_path: Path) -> None
     assert "Multi-Seed Mean ± SD Summary" in txt
     assert "Pooled 3-Seed In-Layout" in txt
 
+
+def test_mechanistic_report_renders_zero_swap_bucket_as_na(tmp_path: Path) -> None:
+    from training.mechanistic_report import render_clean_study1_report
+
+    exp_root = tmp_path / "s1_mock"
+    eval_dir = exp_root / "evals"
+    eval_dir.mkdir(parents=True)
+    rows = [
+        {
+            "job_name": "model_b_on_batched_idx",
+            "sample_id": "s0",
+            "task_type": "arith_chain",
+            "n_images": 4,
+            "permutation_seed": None,
+            "exact_match": True,
+            "attribute_swap": False,
+            "mean_layer_entropy": 0.80,
+            "layer_profile": [{"layer": 20, "entropy": 0.80, "visual_mass": 0.25}],
+        },
+        {
+            "job_name": "model_b_on_batched_idx",
+            "sample_id": "s1",
+            "task_type": "arith_chain",
+            "n_images": 4,
+            "permutation_seed": None,
+            "exact_match": False,
+            "attribute_swap": False,
+            "mean_layer_entropy": 0.85,
+            "layer_profile": [{"layer": 20, "entropy": 0.85, "visual_mass": 0.20}],
+        },
+    ]
+    (eval_dir / "model_b_on_batched_idx.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8"
+    )
+    md_path = render_clean_study1_report(exp_root)
+    md_text = md_path.read_text(encoding="utf-8")
+    summary = json.loads((exp_root / "mechanistic_summary.json").read_text(encoding="utf-8"))
+
+    assert summary["correct_vs_wrong_midlate_entropy"]["model_b_on_batched_idx"]["swap"] is None
+    assert summary["correct_vs_wrong_counts"]["model_b_on_batched_idx"] == {"correct": 1, "wrong": 1, "swap": 0}
+    assert "— (n=0)" in md_text
+    assert "0.0000" not in md_text
+
+
