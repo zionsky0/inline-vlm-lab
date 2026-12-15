@@ -1,0 +1,12 @@
+{
+  "arm": "model_b_batched_indexed",
+  "layout": "batched_prefix",
+  "indexing": "explicit_tags",
+  "config_hash": "00d449bda47bb4ce",
+  "trainable_params": 29933568,
+  "total_params": 2071177216,
+  "opt_steps": 151,
+  "elapsed_s": 5469.55,
+  "smoke_test": false,
+  "adapter_dir": "/content/exp_massive/model_b_batched_indexed/adapter"
+}

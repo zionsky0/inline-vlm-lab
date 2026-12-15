@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Secrets (NEVER commit)
+.env
+.env.*
+
+# Local runtime asset cache & ad-hoc UI logs
+data/
+benchmarks/datasets/
+runs/ui_experiments.jsonl
+
+# Large binary weights, archives & redundant HF tokenizer blobs in runs/
+*.zip
+*.safetensors
+*.bin
+runs/**/adapter/tokenizer.json
+runs/**/dataset/
+
+# Node
+node_modules/
+apps/web/dist/

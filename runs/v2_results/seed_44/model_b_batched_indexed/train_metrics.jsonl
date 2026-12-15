@@ -1,0 +1,6 @@
+{"arm": "model_b_batched_indexed", "epoch": 0, "step": 1, "total_steps": 54, "loss": 1.58018, "elapsed_s": 38.89}
+{"arm": "model_b_batched_indexed", "epoch": 0, "step": 10, "total_steps": 54, "loss": 1.14129, "elapsed_s": 355.0}
+{"arm": "model_b_batched_indexed", "epoch": 0, "step": 20, "total_steps": 54, "loss": 1.14857, "elapsed_s": 699.89}
+{"arm": "model_b_batched_indexed", "epoch": 1, "step": 30, "total_steps": 54, "loss": 0.8815, "elapsed_s": 1044.27}
+{"arm": "model_b_batched_indexed", "epoch": 1, "step": 40, "total_steps": 54, "loss": 0.95127, "elapsed_s": 1398.51}
+{"arm": "model_b_batched_indexed", "epoch": 1, "step": 50, "total_steps": 54, "loss": 0.89136, "elapsed_s": 1746.5}
