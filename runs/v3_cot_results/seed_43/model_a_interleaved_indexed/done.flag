@@ -1,0 +1,12 @@
+{
+  "arm": "model_a_interleaved_indexed",
+  "layout": "interleaved",
+  "indexing": "explicit_tags",
+  "config_hash": "ca5b13fdb8192993",
+  "trainable_params": 29933568,
+  "total_params": 2071177216,
+  "opt_steps": 54,
+  "elapsed_s": 1945.9,
+  "smoke_test": false,
+  "adapter_dir": "/content/exp_v3_cot/seed_43/model_a_interleaved_indexed/adapter"
+}
