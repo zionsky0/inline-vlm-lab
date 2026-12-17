@@ -4,7 +4,7 @@
 
 Standard multimodal chat UIs, SDK wrappers, and even official HuggingFace `chat_template`s strip user-placed inline images out of their sentences and hoist them into a contiguous prefix gallery (`[IMG_1]...[IMG_N] <text>`). **`inline-vlm-lab`** is a layout-agnostic Intermediate Representation (IR) prompt compiler, multi-seed QLoRA training suite, and memory-safe $\mathcal{O}(|Q_{\text{target}}| \cdot L)$ layer-by-layer attention-probing harness built to factorially decouple **sequence topology** (`interleaved` vs. `batched_prefix`) from **symbolic indexing** (`explicit_tags` `[IMG_k]` vs. `none`).
 
-Across **5 empirical studies**, **19,150 clean model-sample evaluations**, **85 evaluation runs**, **15 matched QLoRA adapters**, and **5 multimodal models** (`Qwen2.5-VL-3B`, `Qwen2.5-VL-7B`, `SmolVLM2-2.2B`, `LLaVA-Interleave-7B`, and `Gemini 3.5 Flash`), we establish a predictive **Three-Regime Boundary Law** for multimodal interleaving, cross-architecture 1D-RoPE vs. 3D-MRoPE depth localization, and real-world topological dissociation on 12-task `MUIRBENCH`.
+Across **5 empirical studies**, **20,690 clean model-sample evaluations**, **91 evaluation runs**, **15 matched QLoRA adapters**, and **5 multimodal models** (`Qwen2.5-VL-3B`, `Qwen2.5-VL-7B`, `SmolVLM2-2.2B`, `LLaVA-Interleave-7B`, and `Gemini 3.5 Flash`), we establish a predictive **Three-Regime Boundary Law** for multimodal interleaving, cross-architecture 1D-RoPE vs. 3D-MRoPE depth localization, and real-world topological dissociation on 12-task `MUIRBENCH`.
 
 - **Compiled Conference Paper (PDF):** [`paper/latex/main.pdf`](paper/latex/main.pdf) ([LaTeX source](paper/latex/main.tex), [BibTeX](paper/latex/references.bib))
 - **Full Technical Markdown Manuscript:** [`paper/inline_positional_grounding.md`](paper/inline_positional_grounding.md)
@@ -26,7 +26,8 @@ Across **5 empirical studies**, **19,150 clean model-sample evaluations**, **85 
 | **Regime II · 1-Token Direct QLoRA** (Study 2, `3 seeds`) | `Qwen2.5-VL-3B` (`svhn_arith`) | 2.9% ± 1.9% | **6.7% ± 0.7%** | **$2.3\times$ accuracy** ($p = 0.0352$); all inline ops **12.5% vs. 9.6%** ($p = 0.0385$); $3.6\times$ lower seed SD |
 | **Regime III · CoT Scratchpad QLoRA** (Study 3, `3 seeds`) | `Qwen2.5-VL-3B` ($\sim 35$ tok) | 67.6% ± 1.3% | **68.3% ± 0.4%** | **$7.0\times$ leap** over Study 2 ($93.3\%$ at $N=5$); symbolic dereferencing equalizes inline ops ($p=1.00$) |
 | **Regime III · CoT Test-Layout Receipt Binding** ($n=480$) | All 6 CoT QLoRA Adapters | 97.1% (`466/480`) | **100.0% (`480/480`)** | Inline `Receipt k:` test headers eliminate cross-receipt swaps ($14:0$, **$p = 1.22 \times 10^{-4}$**) |
-| **Regime III · Frontier CoT Baseline** ($n=140$ paired) | `Gemini 3.5 Flash` | 92.1% (`86.2%` SVHN) | **93.6% (`88.8%` SVHN)** | Thinking-token verbalization absorbs indirection through $N=9$ ($p = 0.774$) |
+| **Regime III · Frontier CoT `2×2` Sweep** (Study 3, $N=240$/arm) | `Gemini 3.5 Flash` | 85.0% (`B-Idx`) / 81.2% (`B-None`) | **83.8% (`I-Idx`) / 81.2% (`I-None`)** | Regime III invariance ($p \ge 0.69$); `[IMG_k]` tags lift `svhn_arith` **+8.8 pp** (`88.8%` vs. `80.0%`) & $N=9$ **+8.3 pp** |
+| **Regime III · Frontier Real-World `MUIRBENCH`** (Study 5, $N=240$/arm) | `Gemini 3.5 Flash` ($\sim 5\,\text{s}$ thinking) | 80.4% (`B-Idx`) / 81.7% (`B-None`) | **80.8% (`I-Idx`) / 80.0% (`I-None`)** | Internal thinking tokens buy layout invariance ($p \ge 0.39$) at $\sim 30\times$ higher latency than single-pass Regime I |
 
 ![Real-World MUIRBENCH Topological Dissociation and 4-Architecture Layer-Entropy Compression](paper/figures/fig3_muirbench_realworld_dissociation.png)
 
@@ -62,11 +63,11 @@ inline-vlm-lab/
 ├── benchmarks/
 │   └── run_frontier_api.py          # Resumable async Frontier API factorial runner
 ├── runs/
-│   ├── master_stats.json            # Single source of truth across all 19,150 clean evaluations
+│   ├── master_stats.json            # Single source of truth across all 20,690 clean evaluations
 │   ├── t4_massive_results/          # Study 1 logs & mechanistic report
 │   ├── v2_results/                  # Study 2 Direct-Readout 3-seed & 7B logs
-│   ├── v3_cot_results/              # Study 3 CoT 3-seed, 7B, & Gemini 3.5 Flash logs
-│   └── v4_v5_results/               # Studies 4 & 5 Cross-Arch & MUIRBENCH logs
+│   ├── v3_cot_results/              # Study 3 CoT 3-seed, 7B, & complete 2x2 Gemini 3.5 Flash logs
+│   └── v4_v5_results/               # Studies 4 & 5 Cross-Arch & MUIRBENCH (open-weight + Gemini) logs
 └── paper/
     ├── inline_positional_grounding.md # Full 5-study Markdown manuscript
     ├── figures/                     # 300-DPI PNG + vector PDF publication figures

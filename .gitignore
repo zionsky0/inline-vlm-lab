@@ -20,6 +20,9 @@ runs/ui_experiments.jsonl
 *.bin
 runs/**/adapter/tokenizer.json
 runs/**/dataset/
+runs/**/dataset_*/
+runs/**/data/
+runs/**/*.flag
 
 # Node
 node_modules/

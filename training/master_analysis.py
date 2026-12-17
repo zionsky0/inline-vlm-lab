@@ -37,6 +37,8 @@ def _load_jsonl_dir(d: Path, *, clean_only: bool = False) -> dict[str, list[dict
 
 
 def _approx_gen_tokens(row: dict[str, Any]) -> float:
+    if row.get("candidates_tokens") is not None and int(row["candidates_tokens"]) > 0:
+        return float(row["candidates_tokens"])
     txt = str(row.get("prediction_raw") or row.get("raw_output") or row.get("prediction") or "").strip()
     if not txt:
         return 1.0
@@ -558,9 +560,18 @@ def _generate_publication_figures(
             (v3_jobs, [f"model_b_cot_s{s}_in" for s in (42, 43, 44)], "Study 3 CoT · Model B-CoT (Batched)", "--", "D", "#ea580c", inline_set, None),
         ]
         if gem_paired_ids:
+            gem_full = len(gem_paired_ids) >= 240
+            gem_tfilt = inline_set if gem_full else ("svhn_arith",)
+            gem_suffix = "I-Idx" if gem_full else "Interleaved (SVHN, n=80)"
+            gem_b_suffix = "B-Idx" if gem_full else "Batched (SVHN, n=80)"
             series += [
-                (v3_jobs, ["gemini35flash_cot_interleaved_idx"], "Gemini 3.5 Flash CoT · Interleaved (SVHN, n=80)", "-", "*", "#059669", ("svhn_arith",), gem_paired_ids),
-                (v3_jobs, ["gemini35flash_cot_batched_idx"], "Gemini 3.5 Flash CoT · Batched (SVHN, n=80)", "--", "v", "#dc2626", ("svhn_arith",), gem_paired_ids),
+                (v3_jobs, ["gemini35flash_cot_interleaved_idx"], f"Gemini 3.5 Flash CoT · {gem_suffix}", "-", "*", "#059669", gem_tfilt, gem_paired_ids),
+                (v3_jobs, ["gemini35flash_cot_batched_idx"], f"Gemini 3.5 Flash CoT · {gem_b_suffix}", "--", "v", "#dc2626", gem_tfilt, gem_paired_ids),
+            ]
+        if "gemini35flash_cot_interleaved_none" in v3_jobs and "gemini35flash_cot_batched_none" in v3_jobs:
+            series += [
+                (v3_jobs, ["gemini35flash_cot_interleaved_none"], "Gemini 3.5 Flash CoT · I-None (Untagged)", "-.", "P", "#0d9488", inline_set, None),
+                (v3_jobs, ["gemini35flash_cot_batched_none"], "Gemini 3.5 Flash CoT · B-None (Untagged)", ":", "X", "#9333ea", inline_set, None),
             ]
 
         for jmap, ks, lbl, ls, mk, col, tfilt, aid in series:
@@ -584,16 +595,21 @@ def _generate_publication_figures(
             ("receipt_audit", "Receipt Audit\n(Gallery + Header)"),
         ]
         x = np.arange(len(tasks_order))
-        w = 0.19
         bars_spec: list[tuple[str, dict[str, list[dict[str, Any]]], list[str], str, set[str] | None]] = [
-            ("Model A-CoT (Interleaved, 3 seeds)", v3_jobs, [f"model_a_cot_s{s}_in" for s in (42, 43, 44)], "#1d4ed8", None),
-            ("Model B-CoT (Batched, 3 seeds)", v3_jobs, [f"model_b_cot_s{s}_in" for s in (42, 43, 44)], "#ea580c", None),
+            ("Model A-CoT (I-Idx, 3 seeds)", v3_jobs, [f"model_a_cot_s{s}_in" for s in (42, 43, 44)], "#1d4ed8", None),
+            ("Model B-CoT (B-Idx, 3 seeds)", v3_jobs, [f"model_b_cot_s{s}_in" for s in (42, 43, 44)], "#ea580c", None),
         ]
         if gem_paired_ids:
             bars_spec += [
-                ("Gemini 3.5 Flash (Interleaved, paired)", v3_jobs, ["gemini35flash_cot_interleaved_idx"], "#059669", gem_paired_ids),
-                ("Gemini 3.5 Flash (Batched, paired)", v3_jobs, ["gemini35flash_cot_batched_idx"], "#dc2626", gem_paired_ids),
+                ("Gemini 3.5 Flash (I-Idx)", v3_jobs, ["gemini35flash_cot_interleaved_idx"], "#059669", gem_paired_ids),
+                ("Gemini 3.5 Flash (B-Idx)", v3_jobs, ["gemini35flash_cot_batched_idx"], "#dc2626", gem_paired_ids),
             ]
+        if "gemini35flash_cot_interleaved_none" in v3_jobs and "gemini35flash_cot_batched_none" in v3_jobs:
+            bars_spec += [
+                ("Gemini 3.5 Flash (I-None)", v3_jobs, ["gemini35flash_cot_interleaved_none"], "#0d9488", None),
+                ("Gemini 3.5 Flash (B-None)", v3_jobs, ["gemini35flash_cot_batched_none"], "#9333ea", None),
+            ]
+        w = 0.80 / max(1, len(bars_spec))
         offsets = np.linspace(-w * (len(bars_spec) - 1) / 2, w * (len(bars_spec) - 1) / 2, len(bars_spec))
         for off, (blbl, jmap, ks, col, aid) in zip(offsets, bars_spec):
             means, sds, has_data = [], [], []
@@ -647,9 +663,9 @@ def _generate_publication_figures(
         ax2.set_xticks(x)
         ax2.set_xticklabels([lbl for _, lbl in tasks_order])
         ax2.set_ylabel("Final Answer Accuracy (%)")
-        ax2.set_ylim(0, 114)
+        ax2.set_ylim(0, 126)
         ax2.grid(True, axis="y", alpha=0.25)
-        ax2.legend(loc="upper left", fontsize=6.8, framealpha=0.92)
+        ax2.legend(loc="upper left", ncol=2, fontsize=6.6, framealpha=0.92)
 
         fig.tight_layout()
         _save_dual(fig, "fig1_cot_breakthrough_and_dissociation", fig_dirs)
@@ -746,9 +762,9 @@ def _generate_publication_figures(
     ]
     present = [(k, lbl) for k, lbl in model_order if k in muir_stats and isinstance(muir_stats[k], dict) and "idx" in muir_stats[k]]
     if present:
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 4.6))
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 4.6))
         x = np.arange(len(present))
-        w = 0.19
+        w = 0.205
         d_none_inl = [muir_stats[k].get("none", {}).get("inline_interleaved", {}).get("delta_pp", 0.0) for k, _ in present]
         p_none_inl = [muir_stats[k].get("none", {}).get("inline_interleaved", {}).get("p", 1.0) for k, _ in present]
         d_none_gal = [muir_stats[k].get("none", {}).get("contiguous_gallery", {}).get("delta_pp", 0.0) for k, _ in present]
@@ -773,7 +789,7 @@ def _generate_publication_figures(
                     xytext=(0, 3 if h >= 0 else -11),
                     textcoords="offset points",
                     ha="center",
-                    fontsize=6.8,
+                    fontsize=6.1,
                     fontweight="bold",
                 )
         ax1.set_title("(a) Real-World MUIRBENCH Topological Dissociation (Interleaved − Batched)")
@@ -847,8 +863,13 @@ def _generate_publication_figures(
             gi_rows = [r for r in v3_jobs["gemini35flash_cot_interleaved_idx"] if r["sample_id"] in gem_paired_ids]
             gb_rows = [r for r in v3_jobs["gemini35flash_cot_batched_idx"] if r["sample_id"] in gem_paired_ids]
             gi_s, gb_s = _job_summary(gi_rows), _job_summary(gb_rows)
-            regime_points.append(("Frontier CoT (Gemini 3.5 Flash · Interleaved)", gi_s["mean_gen_tokens_est"], gi_s["acc"], "#059669", "*"))
-            regime_points.append(("Frontier CoT (Gemini 3.5 Flash · Batched)", gb_s["mean_gen_tokens_est"], gb_s["acc"], "#dc2626", "X"))
+            regime_points.append(("Frontier CoT (Gemini 3.5 Flash · I-Idx)", gi_s["mean_gen_tokens_est"], gi_s["acc"], "#059669", "*"))
+            regime_points.append(("Frontier CoT (Gemini 3.5 Flash · B-Idx)", gb_s["mean_gen_tokens_est"], gb_s["acc"], "#dc2626", "X"))
+        if "gemini35flash_cot_interleaved_none" in v3_jobs and "gemini35flash_cot_batched_none" in v3_jobs:
+            gin_s = _job_summary(v3_jobs["gemini35flash_cot_interleaved_none"])
+            gbn_s = _job_summary(v3_jobs["gemini35flash_cot_batched_none"])
+            regime_points.append(("Frontier CoT (Gemini 3.5 Flash · I-None)", gin_s["mean_gen_tokens_est"], gin_s["acc"], "#0d9488", "h"))
+            regime_points.append(("Frontier CoT (Gemini 3.5 Flash · B-None)", gbn_s["mean_gen_tokens_est"], gbn_s["acc"], "#9333ea", "+"))
 
         for lbl, tx, ay, col, mk in regime_points:
             ax1.scatter([tx], [ay], color=col, marker=mk, s=95, zorder=4, label=lbl)

@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
+import httpx
 
 from core.assets import AssetStore
 from core.compiler import compile_conversation
@@ -39,7 +40,7 @@ async def evaluate_gemini_arm(
     concurrency: int = 6,
     limit: int | None = None,
 ) -> dict[str, Any]:
-    load_dotenv(Path(".env"))
+    load_dotenv(Path(".env"), override=True)
     asset_store = AssetStore(data_dir)
     lab_store = LabStore(data_dir / "lab.db")
     adapter = GeminiAdapter(asset_store, lab_store, timeout_seconds=120.0)
@@ -71,76 +72,91 @@ async def evaluate_gemini_arm(
 
     sem = asyncio.Semaphore(concurrency)
     write_lock = asyncio.Lock()
+    done_new = 0
+    ok_new = 0
+    limits = httpx.Limits(max_connections=max(20, concurrency * 2), max_keepalive_connections=concurrency)
 
-    async def _eval_one(item: dict[str, Any]) -> dict[str, Any]:
-        conv = Conversation.model_validate(item["conversation"])
-        cfg = CompileConfig(
-            layout=layout,  # type: ignore[arg-type]
-            indexing=indexing,  # type: ignore[arg-type]
-            rendition_profile=rendition_profile,
-        )
-        compiled = compile_conversation(conv, cfg)
+    async with httpx.AsyncClient(timeout=adapter.timeout, limits=limits) as shared_client:
+        async def _eval_one(item: dict[str, Any]) -> dict[str, Any]:
+            nonlocal done_new, ok_new
+            conv = Conversation.model_validate(item["conversation"])
+            cfg = CompileConfig(
+                layout=layout,  # type: ignore[arg-type]
+                indexing=indexing,  # type: ignore[arg-type]
+                rendition_profile=rendition_profile,
+            )
+            compiled = compile_conversation(conv, cfg)
 
-        async with sem:
-            last_err: Exception | None = None
-            resp = None
-            for attempt in range(8):
-                try:
-                    resp = await adapter.generate(
-                        compiled,
-                        model=model,
-                        rendition_profile=rendition_profile,
-                        use_files_api=False,
-                        temperature=0.0,
-                        max_retries=4,
+            async with sem:
+                last_err: Exception | None = None
+                resp = None
+                for attempt in range(12):
+                    try:
+                        resp = await adapter.generate(
+                            compiled,
+                            model=model,
+                            rendition_profile=rendition_profile,
+                            use_files_api=False,
+                            temperature=0.0,
+                            max_retries=4,
+                            client=shared_client,
+                        )
+                        break
+                    except Exception as e:
+                        last_err = e
+                        wait_s = min(65.0, 4.0 * (1.7 ** attempt))
+                        await asyncio.sleep(wait_s)
+                if resp is None:
+                    raise RuntimeError(f"Gemini generation failed for {item['sample_id']}: {last_err}")
+
+            pred = resp.text.strip()
+            expected = str(item["expected_answer"]).strip()
+            distractors = [str(x) for x in item.get("distractor_answers", [])]
+            exact, is_swap = classify_prediction(pred, expected, distractors, answer_mode=answer_mode)
+            task_type = str(item.get("task_type", "unknown"))
+            op_exact, op_slot_acc = (
+                score_cot_operands(pred, task_type, item.get("ground_truth_operands"))
+                if answer_mode == "cot"
+                else (None, None)
+            )
+            row = {
+                "job_name": job_name,
+                "model": model,
+                "sample_id": item["sample_id"],
+                "task_type": task_type,
+                "prompt_topology": item.get("prompt_topology"),
+                "n_images": int(item["n_images"]),
+                "layout": layout,
+                "indexing": indexing,
+                "permutation_seed": None,
+                "expected_answer": expected,
+                "prediction": pred,
+                "answer_mode": answer_mode,
+                "exact_match": exact,
+                "attribute_swap": is_swap,
+                "operand_exact_match": op_exact,
+                "operand_slot_acc": op_slot_acc,
+                "prompt_tokens": resp.usage.prompt_tokens,
+                "candidates_tokens": resp.usage.candidates_tokens,
+                "latency_ms": round(resp.total_latency_ms or 0.0, 1),
+            }
+            async with write_lock:
+                with out_jsonl.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(row) + "\n")
+                    fh.flush()
+                    os.fsync(fh.fileno())
+                done_new += 1
+                if exact:
+                    ok_new += 1
+                if done_new % 40 == 0 or done_new == len(pending):
+                    print(
+                        f"  [{job_name}] +{done_new}/{len(pending)} (total={len(existing_rows) + done_new}/{len(raw_rows)}) "
+                        f"new_acc={ok_new / max(1, done_new) * 100:.1f}%",
+                        flush=True,
                     )
-                    break
-                except Exception as e:
-                    last_err = e
-                    wait_s = min(45.0, 3.0 * (1.8 ** attempt))
-                    await asyncio.sleep(wait_s)
-            if resp is None:
-                raise RuntimeError(f"Gemini generation failed for {item['sample_id']}: {last_err}")
+            return row
 
-        pred = resp.text.strip()
-        expected = str(item["expected_answer"]).strip()
-        distractors = [str(x) for x in item.get("distractor_answers", [])]
-        exact, is_swap = classify_prediction(pred, expected, distractors, answer_mode=answer_mode)
-        task_type = str(item.get("task_type", "unknown"))
-        op_exact, op_slot_acc = (
-            score_cot_operands(pred, task_type, item.get("ground_truth_operands"))
-            if answer_mode == "cot"
-            else (None, None)
-        )
-        row = {
-            "job_name": job_name,
-            "model": model,
-            "sample_id": item["sample_id"],
-            "task_type": task_type,
-            "prompt_topology": item.get("prompt_topology"),
-            "n_images": int(item["n_images"]),
-            "layout": layout,
-            "indexing": indexing,
-            "permutation_seed": None,
-            "expected_answer": expected,
-            "prediction": pred,
-            "answer_mode": answer_mode,
-            "exact_match": exact,
-            "attribute_swap": is_swap,
-            "operand_exact_match": op_exact,
-            "operand_slot_acc": op_slot_acc,
-            "prompt_tokens": resp.usage.prompt_tokens,
-            "candidates_tokens": resp.usage.candidates_tokens,
-            "latency_ms": round(resp.total_latency_ms or 0.0, 1),
-        }
-        async with write_lock:
-            with out_jsonl.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps(row) + "\n")
-                fh.flush()
-                os.fsync(fh.fileno())
-        return row
-
-    new_rows = await asyncio.gather(*[_eval_one(it) for it in pending])
+        new_rows = await asyncio.gather(*[_eval_one(it) for it in pending])
     all_rows = existing_rows + list(new_rows)
 
     by_t: dict[str, list[bool]] = defaultdict(list)
