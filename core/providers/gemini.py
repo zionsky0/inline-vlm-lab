@@ -206,13 +206,14 @@ class GeminiAdapter:
         use_files_api: bool = False,
         temperature: float = 0.0,
         max_retries: int = 3,
+        client: httpx.AsyncClient | None = None,
     ) -> ProviderResponse:
         api_key = self._require_key()
         t0 = time.perf_counter()
 
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
+        async def _send(_client: httpx.AsyncClient) -> ProviderResponse:
             remote_uris = (
-                await self._resolve_remote_uris(client, compiled_turns, rendition_profile)
+                await self._resolve_remote_uris(_client, compiled_turns, rendition_profile)
                 if use_files_api
                 else None
             )
@@ -226,7 +227,7 @@ class GeminiAdapter:
             url = f"{GEMINI_API_BASE}/v1beta/models/{model}:generateContent"
 
             for attempt in range(max_retries):
-                resp = await client.post(
+                resp = await _client.post(
                     url,
                     headers={"x-goog-api-key": api_key},
                     json=body,
@@ -244,8 +245,12 @@ class GeminiAdapter:
                     total_latency_ms=latency_ms,
                     model=model,
                 )
+            raise RuntimeError("Unreachable retry loop exit.")
 
-        raise RuntimeError("Unreachable retry loop exit.")
+        if client is not None:
+            return await _send(client)
+        async with httpx.AsyncClient(timeout=self.timeout) as owned_client:
+            return await _send(owned_client)
 
     async def stream(
         self,

@@ -1,16 +1,16 @@
 {
-  "total_clean_evaluations": 19150,
+  "total_clean_evaluations": 20690,
   "sample_counts_by_study": {
     "study1_clean": 2090,
     "study2_direct": 4800,
-    "study3_cot": 5180,
-    "study4_5_cross_and_muir": 7080
+    "study3_cot": 5760,
+    "study4_5_cross_and_muir": 8040
   },
   "job_counts": {
     "study1": 11,
     "study2_direct": 20,
-    "study3_cot": 22,
-    "study4_5_cross_and_muir": 32
+    "study3_cot": 24,
+    "study4_5_cross_and_muir": 36
   },
   "study1": {
     "base_idx": {
@@ -877,7 +877,7 @@
       ],
       "swaps": 0,
       "swap_rate": 0.0,
-      "mean_gen_tokens_est": 60.9,
+      "mean_gen_tokens_est": 114.8,
       "by_task": {
         "receipt_audit": 100.0,
         "svhn_arith": 88.75,
@@ -893,46 +893,47 @@
       "operand_slot": 62.87
     },
     "gemini35flash_cot_batched_idx_summary": {
-      "n": 140,
-      "acc": 92.14,
+      "n": 240,
+      "acc": 85.0,
       "ci95": [
-        87.14,
-        96.43
+        80.0,
+        89.17
       ],
       "swaps": 0,
       "swap_rate": 0.0,
-      "mean_gen_tokens_est": 83.5,
+      "mean_gen_tokens_est": 127.8,
       "by_task": {
         "receipt_audit": 100.0,
-        "svhn_arith": 86.25
+        "svhn_arith": 86.25,
+        "visual_program": 68.75
       },
       "by_n": {
-        "3": 95.0,
-        "5": 92.5,
-        "7": 90.0,
-        "9": 90.0
+        "3": 91.67,
+        "5": 88.33,
+        "7": 76.67,
+        "9": 83.33
       },
-      "operand_exact": 40.71,
-      "operand_slot": 47.42
+      "operand_exact": 49.58,
+      "operand_slot": 62.27
     },
     "gemini35flash_cot_idx_paired": {
       "all": {
-        "n": 140,
-        "acc_a": 93.57,
-        "acc_b": 92.14,
-        "delta_pp": 1.43,
-        "a_only": 7,
-        "b_only": 5,
-        "p": 0.7744140625
+        "n": 240,
+        "acc_a": 83.75,
+        "acc_b": 85.0,
+        "delta_pp": -1.25,
+        "a_only": 11,
+        "b_only": 14,
+        "p": 0.6900379657745361
       },
       "inline_ops": {
-        "n": 80,
-        "acc_a": 88.75,
-        "acc_b": 86.25,
-        "delta_pp": 2.5,
-        "a_only": 7,
-        "b_only": 5,
-        "p": 0.7744140625
+        "n": 160,
+        "acc_a": 75.62,
+        "acc_b": 77.5,
+        "delta_pp": -1.88,
+        "a_only": 11,
+        "b_only": 14,
+        "p": 0.6900379657745361
       },
       "svhn_arith": {
         "n": 80,
@@ -944,16 +945,16 @@
         "p": 0.7744140625
       },
       "visual_program": {
-        "n": 0,
-        "acc_a": 0.0,
-        "acc_b": 0.0,
-        "delta_pp": 0.0,
-        "a_only": 0,
-        "b_only": 0,
-        "p": 1.0
+        "n": 80,
+        "acc_a": 62.5,
+        "acc_b": 68.75,
+        "delta_pp": -6.25,
+        "a_only": 4,
+        "b_only": 9,
+        "p": 0.266845703125
       },
       "receipt_audit": {
-        "n": 60,
+        "n": 80,
         "acc_a": 100.0,
         "acc_b": 100.0,
         "delta_pp": 0.0,
@@ -962,13 +963,117 @@
         "p": 1.0
       },
       "operand_exact_all": {
-        "n": 140,
-        "acc_a": 50.71,
-        "acc_b": 40.71,
-        "delta_pp": 10.0,
-        "a_only": 40,
-        "b_only": 26,
-        "p": 0.1088569644097161
+        "n": 240,
+        "acc_a": 50.83,
+        "acc_b": 49.58,
+        "delta_pp": 1.25,
+        "a_only": 48,
+        "b_only": 45,
+        "p": 0.8358461346314852
+      }
+    },
+    "gemini35flash_cot_interleaved_none_summary": {
+      "n": 240,
+      "acc": 81.25,
+      "ci95": [
+        76.25,
+        86.25
+      ],
+      "swaps": 0,
+      "swap_rate": 0.0,
+      "mean_gen_tokens_est": 115.3,
+      "by_task": {
+        "receipt_audit": 100.0,
+        "svhn_arith": 81.25,
+        "visual_program": 62.5
+      },
+      "by_n": {
+        "3": 85.0,
+        "5": 85.0,
+        "7": 76.67,
+        "9": 78.33
+      },
+      "operand_exact": 57.08,
+      "operand_slot": 70.78
+    },
+    "gemini35flash_cot_batched_none_summary": {
+      "n": 240,
+      "acc": 81.25,
+      "ci95": [
+        76.25,
+        86.25
+      ],
+      "swaps": 1,
+      "swap_rate": 0.42,
+      "mean_gen_tokens_est": 127.6,
+      "by_task": {
+        "receipt_audit": 100.0,
+        "svhn_arith": 80.0,
+        "visual_program": 63.75
+      },
+      "by_n": {
+        "3": 90.0,
+        "5": 88.33,
+        "7": 73.33,
+        "9": 73.33
+      },
+      "operand_exact": 57.92,
+      "operand_slot": 74.72
+    },
+    "gemini35flash_cot_none_paired": {
+      "all": {
+        "n": 240,
+        "acc_a": 81.25,
+        "acc_b": 81.25,
+        "delta_pp": 0.0,
+        "a_only": 15,
+        "b_only": 15,
+        "p": 1.0
+      },
+      "inline_ops": {
+        "n": 160,
+        "acc_a": 71.88,
+        "acc_b": 71.88,
+        "delta_pp": 0.0,
+        "a_only": 15,
+        "b_only": 15,
+        "p": 1.0
+      },
+      "svhn_arith": {
+        "n": 80,
+        "acc_a": 81.25,
+        "acc_b": 80.0,
+        "delta_pp": 1.25,
+        "a_only": 10,
+        "b_only": 9,
+        "p": 1.0
+      },
+      "visual_program": {
+        "n": 80,
+        "acc_a": 62.5,
+        "acc_b": 63.75,
+        "delta_pp": -1.25,
+        "a_only": 5,
+        "b_only": 6,
+        "p": 1.0
+      },
+      "receipt_audit": {
+        "n": 80,
+        "acc_a": 100.0,
+        "acc_b": 100.0,
+        "delta_pp": 0.0,
+        "a_only": 0,
+        "b_only": 0,
+        "p": 1.0
+      },
+      "operand_exact_all": {
+        "n": 240,
+        "acc_a": 57.08,
+        "acc_b": 57.92,
+        "delta_pp": -0.83,
+        "a_only": 43,
+        "b_only": 45,
+        "p": 0.9151865048428769
       }
     },
     "smolvlm2_cot_idx_paired": {
@@ -4104,6 +4209,451 @@
           "a_only": 6,
           "b_only": 4,
           "p": 0.75390625
+        }
+      }
+    },
+    "gemini35flash_muir": {
+      "idx": {
+        "all": {
+          "n": 240,
+          "acc_a": 80.83,
+          "acc_b": 80.42,
+          "delta_pp": 0.42,
+          "a_only": 7,
+          "b_only": 6,
+          "p": 1.0
+        },
+        "inline_interleaved": {
+          "n": 124,
+          "acc_a": 83.06,
+          "acc_b": 83.87,
+          "delta_pp": -0.81,
+          "a_only": 2,
+          "b_only": 3,
+          "p": 1.0
+        },
+        "contiguous_gallery": {
+          "n": 116,
+          "acc_a": 78.45,
+          "acc_b": 76.72,
+          "delta_pp": 1.72,
+          "a_only": 5,
+          "b_only": 3,
+          "p": 0.7265625
+        },
+        "interleaved_summary": {
+          "n": 240,
+          "acc": 80.83,
+          "ci95": [
+            75.83,
+            85.83
+          ],
+          "swaps": 46,
+          "swap_rate": 19.17,
+          "mean_gen_tokens_est": 2.9,
+          "by_task": {
+            "Action Understanding": 55.0,
+            "Attribute Similarity": 50.0,
+            "Cartoon Understanding": 85.0,
+            "Counting": 95.0,
+            "Diagram Understanding": 100.0,
+            "Difference Spotting": 90.0,
+            "Geographic Understanding": 95.0,
+            "Image-Text Matching": 100.0,
+            "Ordering": 50.0,
+            "Scene Understanding": 95.0,
+            "Visual Grounding": 90.0,
+            "Visual Retrieval": 65.0
+          },
+          "by_n": {
+            "2": 94.74,
+            "3": 83.33,
+            "4": 84.51,
+            "5": 62.0,
+            "6": 92.31,
+            "7": 100.0,
+            "8": 66.67
+          }
+        },
+        "batched_summary": {
+          "n": 240,
+          "acc": 80.42,
+          "ci95": [
+            75.0,
+            85.42
+          ],
+          "swaps": 47,
+          "swap_rate": 19.58,
+          "mean_gen_tokens_est": 3.0,
+          "by_task": {
+            "Action Understanding": 50.0,
+            "Attribute Similarity": 50.0,
+            "Cartoon Understanding": 70.0,
+            "Counting": 100.0,
+            "Diagram Understanding": 100.0,
+            "Difference Spotting": 90.0,
+            "Geographic Understanding": 100.0,
+            "Image-Text Matching": 95.0,
+            "Ordering": 55.0,
+            "Scene Understanding": 95.0,
+            "Visual Grounding": 90.0,
+            "Visual Retrieval": 70.0
+          },
+          "by_n": {
+            "2": 94.74,
+            "3": 83.33,
+            "4": 81.69,
+            "5": 64.0,
+            "6": 96.15,
+            "7": 100.0,
+            "8": 61.9
+          }
+        },
+        "by_task": {
+          "Action Understanding": {
+            "n": 20,
+            "acc_a": 55.0,
+            "acc_b": 50.0,
+            "delta_pp": 5.0,
+            "a_only": 1,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Attribute Similarity": {
+            "n": 20,
+            "acc_a": 50.0,
+            "acc_b": 50.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Cartoon Understanding": {
+            "n": 20,
+            "acc_a": 85.0,
+            "acc_b": 70.0,
+            "delta_pp": 15.0,
+            "a_only": 3,
+            "b_only": 0,
+            "p": 0.25
+          },
+          "Counting": {
+            "n": 20,
+            "acc_a": 95.0,
+            "acc_b": 100.0,
+            "delta_pp": -5.0,
+            "a_only": 0,
+            "b_only": 1,
+            "p": 1.0
+          },
+          "Diagram Understanding": {
+            "n": 20,
+            "acc_a": 100.0,
+            "acc_b": 100.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Difference Spotting": {
+            "n": 20,
+            "acc_a": 90.0,
+            "acc_b": 90.0,
+            "delta_pp": 0.0,
+            "a_only": 1,
+            "b_only": 1,
+            "p": 1.0
+          },
+          "Geographic Understanding": {
+            "n": 20,
+            "acc_a": 95.0,
+            "acc_b": 100.0,
+            "delta_pp": -5.0,
+            "a_only": 0,
+            "b_only": 1,
+            "p": 1.0
+          },
+          "Image-Text Matching": {
+            "n": 20,
+            "acc_a": 100.0,
+            "acc_b": 95.0,
+            "delta_pp": 5.0,
+            "a_only": 1,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Ordering": {
+            "n": 20,
+            "acc_a": 50.0,
+            "acc_b": 55.0,
+            "delta_pp": -5.0,
+            "a_only": 1,
+            "b_only": 2,
+            "p": 1.0
+          },
+          "Scene Understanding": {
+            "n": 20,
+            "acc_a": 95.0,
+            "acc_b": 95.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Visual Grounding": {
+            "n": 20,
+            "acc_a": 90.0,
+            "acc_b": 90.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Visual Retrieval": {
+            "n": 20,
+            "acc_a": 65.0,
+            "acc_b": 70.0,
+            "delta_pp": -5.0,
+            "a_only": 0,
+            "b_only": 1,
+            "p": 1.0
+          }
+        }
+      },
+      "none": {
+        "all": {
+          "n": 240,
+          "acc_a": 80.0,
+          "acc_b": 81.67,
+          "delta_pp": -1.67,
+          "a_only": 4,
+          "b_only": 8,
+          "p": 0.3876953125
+        },
+        "inline_interleaved": {
+          "n": 124,
+          "acc_a": 82.26,
+          "acc_b": 83.87,
+          "delta_pp": -1.61,
+          "a_only": 2,
+          "b_only": 4,
+          "p": 0.6875
+        },
+        "contiguous_gallery": {
+          "n": 116,
+          "acc_a": 77.59,
+          "acc_b": 79.31,
+          "delta_pp": -1.72,
+          "a_only": 2,
+          "b_only": 4,
+          "p": 0.6875
+        },
+        "interleaved_summary": {
+          "n": 240,
+          "acc": 80.0,
+          "ci95": [
+            75.0,
+            84.58
+          ],
+          "swaps": 48,
+          "swap_rate": 20.0,
+          "mean_gen_tokens_est": 2.9,
+          "by_task": {
+            "Action Understanding": 55.0,
+            "Attribute Similarity": 55.0,
+            "Cartoon Understanding": 75.0,
+            "Counting": 100.0,
+            "Diagram Understanding": 100.0,
+            "Difference Spotting": 85.0,
+            "Geographic Understanding": 95.0,
+            "Image-Text Matching": 90.0,
+            "Ordering": 50.0,
+            "Scene Understanding": 95.0,
+            "Visual Grounding": 90.0,
+            "Visual Retrieval": 70.0
+          },
+          "by_n": {
+            "2": 94.74,
+            "3": 80.0,
+            "4": 80.28,
+            "5": 64.0,
+            "6": 96.15,
+            "7": 100.0,
+            "8": 66.67
+          }
+        },
+        "batched_summary": {
+          "n": 240,
+          "acc": 81.67,
+          "ci95": [
+            76.67,
+            86.25
+          ],
+          "swaps": 44,
+          "swap_rate": 18.33,
+          "mean_gen_tokens_est": 3.0,
+          "by_task": {
+            "Action Understanding": 60.0,
+            "Attribute Similarity": 60.0,
+            "Cartoon Understanding": 75.0,
+            "Counting": 95.0,
+            "Diagram Understanding": 100.0,
+            "Difference Spotting": 90.0,
+            "Geographic Understanding": 95.0,
+            "Image-Text Matching": 95.0,
+            "Ordering": 60.0,
+            "Scene Understanding": 95.0,
+            "Visual Grounding": 85.0,
+            "Visual Retrieval": 70.0
+          },
+          "by_n": {
+            "2": 92.11,
+            "3": 83.33,
+            "4": 81.69,
+            "5": 70.0,
+            "6": 92.31,
+            "7": 100.0,
+            "8": 71.43
+          }
+        },
+        "by_task": {
+          "Action Understanding": {
+            "n": 20,
+            "acc_a": 55.0,
+            "acc_b": 60.0,
+            "delta_pp": -5.0,
+            "a_only": 1,
+            "b_only": 2,
+            "p": 1.0
+          },
+          "Attribute Similarity": {
+            "n": 20,
+            "acc_a": 55.0,
+            "acc_b": 60.0,
+            "delta_pp": -5.0,
+            "a_only": 0,
+            "b_only": 1,
+            "p": 1.0
+          },
+          "Cartoon Understanding": {
+            "n": 20,
+            "acc_a": 75.0,
+            "acc_b": 75.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Counting": {
+            "n": 20,
+            "acc_a": 100.0,
+            "acc_b": 95.0,
+            "delta_pp": 5.0,
+            "a_only": 1,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Diagram Understanding": {
+            "n": 20,
+            "acc_a": 100.0,
+            "acc_b": 100.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Difference Spotting": {
+            "n": 20,
+            "acc_a": 85.0,
+            "acc_b": 90.0,
+            "delta_pp": -5.0,
+            "a_only": 1,
+            "b_only": 2,
+            "p": 1.0
+          },
+          "Geographic Understanding": {
+            "n": 20,
+            "acc_a": 95.0,
+            "acc_b": 95.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Image-Text Matching": {
+            "n": 20,
+            "acc_a": 90.0,
+            "acc_b": 95.0,
+            "delta_pp": -5.0,
+            "a_only": 0,
+            "b_only": 1,
+            "p": 1.0
+          },
+          "Ordering": {
+            "n": 20,
+            "acc_a": 50.0,
+            "acc_b": 60.0,
+            "delta_pp": -10.0,
+            "a_only": 0,
+            "b_only": 2,
+            "p": 0.5
+          },
+          "Scene Understanding": {
+            "n": 20,
+            "acc_a": 95.0,
+            "acc_b": 95.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Visual Grounding": {
+            "n": 20,
+            "acc_a": 90.0,
+            "acc_b": 85.0,
+            "delta_pp": 5.0,
+            "a_only": 1,
+            "b_only": 0,
+            "p": 1.0
+          },
+          "Visual Retrieval": {
+            "n": 20,
+            "acc_a": 70.0,
+            "acc_b": 70.0,
+            "delta_pp": 0.0,
+            "a_only": 0,
+            "b_only": 0,
+            "p": 1.0
+          }
+        }
+      },
+      "idx_vs_naive_batched_none": {
+        "all": {
+          "n": 240,
+          "acc_a": 80.83,
+          "acc_b": 81.67,
+          "delta_pp": -0.83,
+          "a_only": 8,
+          "b_only": 10,
+          "p": 0.8145294189453125
+        },
+        "inline_interleaved": {
+          "n": 124,
+          "acc_a": 83.06,
+          "acc_b": 83.87,
+          "delta_pp": -0.81,
+          "a_only": 4,
+          "b_only": 5,
+          "p": 1.0
+        },
+        "contiguous_gallery": {
+          "n": 116,
+          "acc_a": 78.45,
+          "acc_b": 79.31,
+          "delta_pp": -0.86,
+          "a_only": 4,
+          "b_only": 5,
+          "p": 1.0
         }
       }
     }
