@@ -742,9 +742,9 @@ def _generate_publication_figures(
                 m, sd = _curve_by_n(jmap, ks, task_filter=tfilt, allowed_ids=aid)
                 ax1.errorbar(ns, m, yerr=sd, linestyle=ls, marker=mk, color=col, linewidth=1.9, capsize=3, label=lbl)
 
-        ax1.axvspan(5.4, 9.3, color="#fef3c7", alpha=0.30, label="OOD Image Counts (N_img = 7, 9)")
-        ax1.set_title("(a) Breaking the N_img ≥ 5 Cliff (Inline Operator Tasks, n = 160)", pad=8)
-        ax1.set_xlabel("Images per Prompt (N_img)")
+        ax1.axvspan(5.4, 9.3, color="#fef3c7", alpha=0.30, label=r"OOD Image Counts ($N_{\mathrm{img}} = 7, 9$)")
+        ax1.set_title(r"(a) Breaking the $N_{\mathrm{img}} \geq 5$ Cliff (Inline Operator Tasks, $n = 160$)", pad=8)
+        ax1.set_xlabel(r"Images per Prompt ($N_{\mathrm{img}}$)")
         ax1.set_ylabel("Exact-Match Accuracy (%)")
         ax1.set_xticks(ns)
         ax1.set_yticks([0, 20, 40, 60, 80, 100])
