@@ -1,0 +1,21 @@
+{
+  "total_samples": 240,
+  "per_task": {
+    "Action Understanding": 20,
+    "Attribute Similarity": 20,
+    "Cartoon Understanding": 20,
+    "Counting": 20,
+    "Diagram Understanding": 20,
+    "Difference Spotting": 20,
+    "Geographic Understanding": 20,
+    "Image-Text Matching": 20,
+    "Ordering": 20,
+    "Scene Understanding": 20,
+    "Visual Grounding": 20,
+    "Visual Retrieval": 20
+  },
+  "by_topology": {
+    "contiguous_gallery": 116,
+    "inline_interleaved": 124
+  }
+}

@@ -67,8 +67,8 @@ class GeminiAdapter:
         # Resumable upload protocol (start -> upload)
         start_resp = await client.post(
             f"{GEMINI_API_BASE}/upload/v1beta/files",
-            params={"key": api_key},
             headers={
+                "x-goog-api-key": api_key,
                 "X-Goog-Upload-Protocol": "resumable",
                 "X-Goog-Upload-Command": "start",
                 "X-Goog-Upload-Header-Content-Length": str(len(data)),
@@ -226,7 +226,11 @@ class GeminiAdapter:
             url = f"{GEMINI_API_BASE}/v1beta/models/{model}:generateContent"
 
             for attempt in range(max_retries):
-                resp = await client.post(url, params={"key": api_key}, json=body)
+                resp = await client.post(
+                    url,
+                    headers={"x-goog-api-key": api_key},
+                    json=body,
+                )
                 if resp.status_code == 429 and attempt < max_retries - 1:
                     await asyncio.sleep(2 ** attempt)
                     continue
@@ -275,7 +279,8 @@ class GeminiAdapter:
             async with client.stream(
                 "POST",
                 url,
-                params={"key": api_key, "alt": "sse"},
+                params={"alt": "sse"},
+                headers={"x-goog-api-key": api_key},
                 json=body,
             ) as resp:
                 resp.raise_for_status()

@@ -23,15 +23,163 @@ from training.dataset import compiled_turns_to_qwen_messages, load_compiled_samp
 from training.masking import find_visual_token_spans
 
 
+def extract_cot_final_integer(prediction: str) -> str | None:
+    """Extract the final signed integer from a structured or free-form CoT response."""
+    text = prediction.strip()
+    if not text:
+        return None
+
+    # 1. Explicit 'Answer: <int>' or 'Final Answer = <int>' marker (take last occurrence)
+    explicit = re.findall(
+        r"(?:final\s+answer|answer)\s*[:=]\s*\*{0,2}\s*([+-]?\d+)",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if explicit:
+        return str(int(explicit[-1]))
+
+    # 2. LaTeX \boxed{<int>}
+    boxed = re.findall(r"\\boxed\{\s*([+-]?\d+)\s*\}", text)
+    if boxed:
+        return str(int(boxed[-1]))
+
+    # 3. Trailing '= <int>' on the last non-empty line, or last standalone signed integer
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    for candidate_scope in ([lines[-1]] if lines else []) + [text]:
+        eq_matches = re.findall(r"=\s*\*{0,2}\s*([+-]?\d+)\s*\*{0,2}\s*\.?\s*$", candidate_scope)
+        if eq_matches:
+            return str(int(eq_matches[-1]))
+        nums = re.findall(r"(?<![A-Za-z0-9_#])([+-]?\d+)(?![A-Za-z0-9_])", candidate_scope)
+        if nums:
+            return str(int(nums[-1]))
+    return None
+
+
+def extract_mcq_choice(prediction: str) -> str | None:
+    """Extract multiple-choice option letter (A-H) or binary Yes/No from direct or CoT output."""
+    text = prediction.strip()
+    if not text:
+        return None
+
+    explicit = re.findall(
+        r"(?:final\s+answer|the\s+answer|answer|correct\s+option|correct\s+choice|best\s+option|best\s+choice|option|choice)"
+        r"\*{0,2}\s*(?:is\b|would\s+be\b|[:=])\*{0,2}\s*\*{0,2}\s*\(?([A-H]|Yes|No)\)?(?![A-Za-z])",
+        text,
+        flags=re.IGNORECASE,
+    )
+    if explicit:
+        tok = explicit[-1]
+        return tok.capitalize() if tok.lower() in ("yes", "no") else tok.upper()
+
+    boxed = re.findall(r"\\boxed\{\s*\(?([A-H]|Yes|No)\)?\s*\}", text, flags=re.IGNORECASE)
+    if boxed:
+        tok = boxed[-1]
+        return tok.capitalize() if tok.lower() in ("yes", "no") else tok.upper()
+
+    # Binary Yes/No at start
+    lead_yn = re.match(r"^\s*\*{0,2}(Yes|No)\*{0,2}(?:[\.\)\s:,]|$)", text, flags=re.IGNORECASE)
+    if lead_yn:
+        return lead_yn.group(1).capitalize()
+
+    # Leading option letter: require uppercase [A-H] AND either parentheses '(A)', punctuation 'A.'/'A)'/'A:', or end-of-string
+    # so English sentences starting with the article 'A dog...' never falsely match option 'A'!
+    lead_opt = re.match(r"^\s*\*{0,2}(?:\(([A-H])\)\*{0,2}|([A-H])\*{0,2}\s*(?:[\.\):]|$))", text)
+    if lead_opt:
+        tok = lead_opt.group(1) or lead_opt.group(2)
+        return tok.upper()
+
+    tail = re.findall(r"\(([A-H])\)\s*(?:is\s+(?:the\s+)?correct(?:\s+answer)?|is\s+right|\.?)\s*$", text, flags=re.IGNORECASE)
+    if tail:
+        return tail[-1].upper()
+    return None
+
+
+def score_cot_operands(
+    prediction: str,
+    task_type: str,
+    ground_truth_operands: Sequence[Any] | None,
+) -> tuple[bool | None, float | None]:
+    """Compare extracted visual operands in CoT trace against ground-truth slot operands."""
+    if not ground_truth_operands:
+        return None, None
+    gt = [str(x).strip() for x in ground_truth_operands]
+    extracted: list[str] = []
+
+    if task_type == "svhn_arith":
+        extracted = [
+            str(int(x))
+            for x in re.findall(r"#\d+\*{0,2}\s*[:=]\s*\*{0,2}([+-]?\d+)", prediction)
+        ]
+    elif task_type == "receipt_audit":
+        extracted = [
+            str(int(x))
+            for x in re.findall(r"R\d+\.[A-Z]+\*{0,2}\s*[:=]\s*\*{0,2}([+-]?\d+)", prediction, flags=re.IGNORECASE)
+        ]
+    elif task_type == "visual_program":
+        init_m = re.search(r"Init\*{0,2}\s*[:=]\s*\*{0,2}([+-]?\d+)", prediction, flags=re.IGNORECASE)
+        steps_m = re.findall(
+            r"\(\s*\*{0,2}(ADD|SUB|MUL)\*{0,2}\s+[x+\-]?\s*([+-]?\d+)\s*\)",
+            prediction,
+            flags=re.IGNORECASE,
+        )
+        if init_m:
+            extracted.append(str(int(init_m.group(1))))
+        for op_name, val_s in steps_m:
+            extracted.append(f"{op_name.upper()}:{int(val_s)}")
+
+    if not extracted:
+        return False, 0.0
+
+    matches = sum(1 for i, g in enumerate(gt) if i < len(extracted) and extracted[i] == g)
+    slot_acc = round(matches / len(gt), 4)
+    exact_all = (len(extracted) == len(gt)) and (extracted == gt)
+    return exact_all, slot_acc
+
+
 def classify_prediction(
     prediction: str,
     expected_answer: str,
     distractor_answers: Sequence[str],
+    *,
+    answer_mode: str = "direct",
 ) -> tuple[bool, bool]:
-    """Return `(exact_match, is_attribute_swap)` using word-boundary matching."""
+    """Return `(exact_match, is_attribute_swap)` according to `answer_mode`."""
     pred_clean = prediction.strip()
     exp_clean = expected_answer.strip()
     if not exp_clean:
+        return False, False
+
+    if answer_mode == "cot":
+        extracted = extract_cot_final_integer(pred_clean)
+        if extracted is None:
+            return False, False
+        try:
+            exp_norm = str(int(exp_clean))
+        except ValueError:
+            exp_norm = exp_clean
+        if extracted == exp_norm:
+            return True, False
+        dist_norm = set()
+        for d in distractor_answers:
+            dc = str(d).strip()
+            if dc:
+                try:
+                    dist_norm.add(str(int(dc)))
+                except ValueError:
+                    dist_norm.add(dc)
+        dist_norm.discard(exp_norm)
+        return False, (extracted in dist_norm)
+
+    if answer_mode == "mcq":
+        choice = extract_mcq_choice(pred_clean)
+        if choice is None:
+            return False, False
+        if choice.lower() == exp_clean.lower():
+            return True, False
+        for d in distractor_answers:
+            dc = str(d).strip()
+            if dc and dc.lower() != exp_clean.lower() and choice.lower() == dc.lower():
+                return False, True
         return False, False
 
     exact = bool(re.search(rf"(?<!\w){re.escape(exp_clean)}(?!\w)", pred_clean, re.IGNORECASE))
@@ -138,6 +286,7 @@ def evaluate_and_probe(
     max_pixels: int = PINNED_PIXELS,
     quantize: str = "4bit",
     max_new_tokens: int = 16,
+    answer_mode: str = "direct",
     eval_seeds: Sequence[int | None] = (None,),
     probe_attention: bool = True,
     limit: int | None = None,
@@ -163,6 +312,9 @@ def evaluate_and_probe(
         max_pixels=max_pixels,
     )
     tokenizer = processor.tokenizer
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "left"
     image_pad_token_id = tokenizer.convert_tokens_to_ids("<|image_pad|>")
 
     # P0: Load strictly in eager mode when probing attention so weights materialize
@@ -198,6 +350,8 @@ def evaluate_and_probe(
     by_n: dict[int, dict[str, int]] = {}
     by_task: dict[str, dict[str, int]] = {}
 
+    is_7b = "7b" in model_id.lower()
+
     for seed in eval_seeds:
         samples = load_compiled_samples(
             eval_dataset,
@@ -207,11 +361,111 @@ def evaluate_and_probe(
             permutation_seed=seed,
             limit=limit,
         )
+        pending_samples = [s for s in samples if (s["sample_id"], seed) not in completed_keys]
 
-        for sample in samples:
-            if (sample["sample_id"], seed) in completed_keys:
-                continue
+        if not probe_attention and len(pending_samples) > 1:
+            # Fast T4-safe batched left-padded greedy SDPA decoding grouped by n_images
+            by_img_count: dict[int, list[dict[str, Any]]] = {}
+            for s in pending_samples:
+                by_img_count.setdefault(int(s["n_images"]), []).append(s)
 
+            for n_im_key in sorted(by_img_count.keys()):
+                grp = by_img_count[n_im_key]
+                bsz = (4 if n_im_key <= 5 else 2) if is_7b else (8 if n_im_key <= 5 else 4)
+                for start_i in range(0, len(grp), bsz):
+                    chunk = grp[start_i : start_i + bsz]
+                    b_prompts: list[str] = []
+                    b_images: list[Any] = []
+                    for sample in chunk:
+                        msgs, imgs = compiled_turns_to_qwen_messages(
+                            sample["compiled_turns"],
+                            asset_store,
+                            rendition_profile,
+                            assistant_answer=None,
+                        )
+                        b_prompts.append(
+                            processor.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+                        )
+                        b_images.extend(imgs)
+
+                    inputs = processor(
+                        text=b_prompts,
+                        images=b_images if b_images else None,
+                        padding=True,
+                        return_tensors="pt",
+                    )
+                    padded_len = int(inputs["input_ids"].shape[1])
+                    inputs_dev = {k: v.to(device) for k, v in inputs.items()}
+                    with torch.no_grad():
+                        gen_ids = model.generate(
+                            **inputs_dev,
+                            max_new_tokens=max_new_tokens,
+                            do_sample=False,
+                            use_cache=True,
+                        )
+
+                    for b_idx, sample in enumerate(chunk):
+                        pred = tokenizer.decode(gen_ids[b_idx, padded_len:], skip_special_tokens=True).strip()
+                        expected = sample["expected_answer"]
+                        exact, is_swap = classify_prediction(
+                            pred,
+                            expected,
+                            sample.get("distractor_answers", []),
+                            answer_mode=answer_mode,
+                        )
+                        n_img = int(sample["n_images"])
+                        task_type = str(sample.get("task_type", "unknown"))
+                        op_exact, op_slot_acc = (
+                            score_cot_operands(pred, task_type, sample.get("ground_truth_operands"))
+                            if answer_mode == "cot"
+                            else (None, None)
+                        )
+                        for bucket_map, key in ((by_n, n_img), (by_task, task_type)):
+                            bucket_map.setdefault(key, {"ok": 0, "swap": 0, "total": 0})
+                            bucket_map[key]["total"] += 1
+                            if exact:
+                                bucket_map[key]["ok"] += 1
+                            if is_swap:
+                                bucket_map[key]["swap"] += 1
+
+                        row = {
+                            "job_name": job_name,
+                            "sample_id": sample["sample_id"],
+                            "task_type": task_type,
+                            "n_images": n_img,
+                            "layout": layout,
+                            "indexing": indexing,
+                            "permutation_seed": seed,
+                            "adapter_dir": str(adapter_dir) if adapter_dir else None,
+                            "expected_answer": expected,
+                            "prediction": pred,
+                            "answer_mode": answer_mode,
+                            "exact_match": exact,
+                            "attribute_swap": is_swap,
+                            "operand_exact_match": op_exact,
+                            "operand_slot_acc": op_slot_acc,
+                            "prompt_topology": sample.get("prompt_topology"),
+                            "seq_len": padded_len,
+                            "mean_layer_entropy": None,
+                            "layer_profile": [],
+                        }
+                        with out_jsonl.open("a", encoding="utf-8") as fh:
+                            fh.write(json.dumps(row) + "\n")
+                            fh.flush()
+                            os.fsync(fh.fileno())
+
+                    done_so_far = sum(v["total"] for v in by_task.values())
+                    ok_so_far = sum(v["ok"] for v in by_task.values())
+                    print(
+                        f"  [{job_name}] {done_so_far}/{len(pending_samples)} running_acc={ok_so_far / max(1, done_so_far) * 100:.1f}%",
+                        flush=True,
+                    )
+                    del inputs_dev, gen_ids
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+            continue
+
+        for sample in pending_samples:
             messages, images = compiled_turns_to_qwen_messages(
                 sample["compiled_turns"],
                 asset_store,
@@ -281,10 +535,19 @@ def evaluate_and_probe(
             gen_tail = gen_ids[0, seq_len:]
             pred = tokenizer.decode(gen_tail, skip_special_tokens=True).strip()
             expected = sample["expected_answer"]
-            exact, is_swap = classify_prediction(pred, expected, sample.get("distractor_answers", []))
-
+            exact, is_swap = classify_prediction(
+                pred,
+                expected,
+                sample.get("distractor_answers", []),
+                answer_mode=answer_mode,
+            )
             n_img = int(sample["n_images"])
             task_type = str(sample.get("task_type", "unknown"))
+            op_exact, op_slot_acc = (
+                score_cot_operands(pred, task_type, sample.get("ground_truth_operands"))
+                if answer_mode == "cot"
+                else (None, None)
+            )
 
             for bucket_map, key in ((by_n, n_img), (by_task, task_type)):
                 bucket_map.setdefault(key, {"ok": 0, "swap": 0, "total": 0})
@@ -293,6 +556,14 @@ def evaluate_and_probe(
                     bucket_map[key]["ok"] += 1
                 if is_swap:
                     bucket_map[key]["swap"] += 1
+
+            done_so_far = sum(v["total"] for v in by_task.values())
+            ok_so_far = sum(v["ok"] for v in by_task.values())
+            if done_so_far % 20 == 0:
+                print(
+                    f"  [{job_name}] {done_so_far}/{len(samples)} running_acc={ok_so_far / max(1, done_so_far) * 100:.1f}%",
+                    flush=True,
+                )
 
             mean_ent = (
                 sum(ls["mean_normalized_entropy"] for ls in layer_summaries) / max(1, len(layer_summaries))
@@ -320,8 +591,12 @@ def evaluate_and_probe(
                 "adapter_dir": str(adapter_dir) if adapter_dir else None,
                 "expected_answer": expected,
                 "prediction": pred,
+                "answer_mode": answer_mode,
                 "exact_match": exact,
                 "attribute_swap": is_swap,
+                "operand_exact_match": op_exact,
+                "operand_slot_acc": op_slot_acc,
+                "prompt_topology": sample.get("prompt_topology"),
                 "seq_len": seq_len,
                 "mean_layer_entropy": round(mean_ent, 5) if mean_ent is not None else None,
                 "layer_profile": compact_layers,
@@ -374,6 +649,8 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--eval-seeds", type=str, nargs="*", default=None)
+    parser.add_argument("--max-new-tokens", type=int, default=16)
+    parser.add_argument("--answer-mode", choices=["direct", "cot", "mcq"], default="direct")
     parser.add_argument("--no-probe", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
     args = parser.parse_args()
@@ -393,6 +670,8 @@ def main() -> None:
         indexing=args.indexing,
         data_dir=args.data_dir,
         out_jsonl=args.out,
+        max_new_tokens=args.max_new_tokens,
+        answer_mode=args.answer_mode,
         eval_seeds=seeds,
         probe_attention=not args.no_probe,
         limit=args.limit,

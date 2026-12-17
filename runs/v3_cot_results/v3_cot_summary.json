@@ -1,0 +1,25 @@
+{
+  "num_jobs": 20,
+  "jobs": [
+    "base3b_cot_batched_idx",
+    "base3b_cot_batched_none",
+    "base3b_cot_interleaved_idx",
+    "base3b_cot_interleaved_none",
+    "base7b_cot_batched_idx",
+    "base7b_cot_batched_none",
+    "base7b_cot_interleaved_idx",
+    "base7b_cot_interleaved_none",
+    "model_a_cot_s42_in",
+    "model_a_cot_s42_xfer",
+    "model_a_cot_s43_in",
+    "model_a_cot_s43_xfer",
+    "model_a_cot_s44_in",
+    "model_a_cot_s44_xfer",
+    "model_b_cot_s42_in",
+    "model_b_cot_s42_xfer",
+    "model_b_cot_s43_in",
+    "model_b_cot_s43_xfer",
+    "model_b_cot_s44_in",
+    "model_b_cot_s44_xfer"
+  ]
+}

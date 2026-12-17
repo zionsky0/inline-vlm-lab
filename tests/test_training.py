@@ -285,3 +285,139 @@ def test_mechanistic_report_renders_zero_swap_bucket_as_na(tmp_path: Path) -> No
     assert "0.0000" not in md_text
 
 
+def test_v3_cot_1to1_parity_with_v2_and_strict_cot_extraction(tmp_path: Path) -> None:
+    from core.providers.hf_probe import (
+        classify_prediction,
+        extract_cot_final_integer,
+        extract_mcq_choice,
+        score_cot_operands,
+    )
+    from training.dataset_v2 import generate_v2_curriculum
+    from training.dataset_v3_cot import generate_v3_cot_curriculum
+
+    # Critical guard: intermediate operands matching expected_answer MUST NOT trigger a false hit!
+    bad_trace = "Operands: #1=7, #2=5, #3=3\nStep 1: 7 + 5 = 12\nStep 2: 12 - 3 = 8\nAnswer: 8"
+    assert extract_cot_final_integer(bad_trace) == "8"
+    assert classify_prediction(bad_trace, "7", ["15"], answer_mode="cot") == (False, False)
+    assert classify_prediction(bad_trace, "8", ["15"], answer_mode="cot") == (True, False)
+    assert classify_prediction(bad_trace, "9", ["8"], answer_mode="cot") == (False, True)
+    assert score_cot_operands(bad_trace, "svhn_arith", ["7", "5", "3"]) == (True, 1.0)
+    assert score_cot_operands(bad_trace, "svhn_arith", ["7", "9", "3"]) == (False, pytest.approx(2 / 3, abs=1e-3))
+
+    assert extract_mcq_choice("Let us compare the images. Final Answer: (C)") == "C"
+    assert extract_mcq_choice("**Answer**: D") == "D"
+    assert extract_mcq_choice("**Answer:** **B**") == "B"
+    assert extract_mcq_choice("A dog is sleeping on the wooden floor in the first image") is None
+    assert extract_mcq_choice("(A) Two mittens") == "A"
+    assert extract_mcq_choice("A") == "A"
+    assert classify_prediction("Option B is wrong. Answer: D", "D", ["A", "B", "C"], answer_mode="mcq") == (True, False)
+    assert classify_prediction("B. Because it matches.", "D", ["A", "B", "C"], answer_mode="mcq") == (False, True)
+
+    _, ep2 = generate_v2_curriculum(
+        tmp_path / "v2",
+        train_per_bucket=1,
+        eval_base_per_bucket=1,
+        train_counts=[3],
+        eval_counts=[3, 5],
+        seed=100,
+        data_dir=tmp_path / "data2",
+    )
+    _, ep3 = generate_v3_cot_curriculum(
+        tmp_path / "v3",
+        train_per_bucket=1,
+        eval_base_per_bucket=1,
+        train_counts=[3],
+        eval_counts=[3, 5],
+        seed=100,
+        data_dir=tmp_path / "data3",
+    )
+    rows2 = [json.loads(ln) for ln in ep2.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    rows3 = [json.loads(ln) for ln in ep3.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert len(rows2) == len(rows3)
+    for r2, r3 in zip(rows2, rows3):
+        assert r2["sample_id"] == r3["sample_id"]
+        assert r2["expected_answer"] == r3["expected_answer"]
+        a2 = [p["asset_id"] for p in r2["conversation"]["turns"][0]["parts"] if p["type"] == "asset"]
+        a3 = [p["asset_id"] for p in r3["conversation"]["turns"][0]["parts"] if p["type"] == "asset"]
+        assert a2 == a3
+        assert f"Answer: {r3['expected_answer']}" in r3["target_text"]
+
+
+def test_muirbench_ir_builder_and_exact_topology_classifier() -> None:
+    from core.compiler import compile_conversation
+    from core.ir import CompileConfig
+    from training.dataset_v5_muirbench import build_muir_conversation, classify_muir_topology
+
+    # Inline option images -> inline_interleaved
+    conv_inline, topo_inline = build_muir_conversation(
+        sample_id="muir_0000",
+        question="Identify the map image similar to <image>.",
+        options=["None of the choices", "<image>", "<image>", "<image>"],
+        asset_ids=["aaaaaaaa11111111", "bbbbbbbb22222222", "cccccccc33333333", "dddddddd44444444"],
+    )
+    assert topo_inline == "inline_interleaved"
+    comp_i = compile_conversation(conv_inline, CompileConfig(layout="interleaved", indexing="explicit_tags"))
+    comp_b = compile_conversation(conv_inline, CompileConfig(layout="batched_prefix", indexing="explicit_tags"))
+    assert len([p for p in comp_i[0].parts if p.type == "asset"]) == 4
+    assert len([p for p in comp_b[0].parts if p.type == "asset"]) == 4
+
+    # Contiguous prefix gallery -> contiguous_gallery
+    conv_gal, topo_gal = build_muir_conversation(
+        sample_id="muir_0099",
+        question="<image> <image> <image> What is the correct order of frames?",
+        options=["1-2-3", "3-2-1", "2-1-3"],
+        asset_ids=["aaaaaaaa11111111", "bbbbbbbb22222222", "cccccccc33333333"],
+    )
+    assert topo_gal == "contiguous_gallery"
+    assert classify_muir_topology("Question: How many mittens? <image> <image>\nOptions:\n(A) Two\n(A) Four") == "contiguous_gallery"
+
+
+def test_cross_arch_vlm_probe_preserves_llava_chatml_inline_slots(tmp_path: Path) -> None:
+    from PIL import Image
+    import io
+    from core.compiler import compile_conversation
+    from core.ir import AssetPart, CompileConfig, Conversation, TextPart, Turn
+    from core.providers.vlm_probe import _detect_arch_family, _prepare_prompt_and_images
+
+    assert _detect_arch_family("Qwen/Qwen2.5-VL-3B-Instruct") == "qwen_vl"
+    assert _detect_arch_family("HuggingFaceTB/SmolVLM2-2.2B-Instruct") == "smolvlm"
+    assert _detect_arch_family("llava-hf/llava-interleave-qwen-7b-hf") == "llava_chatml"
+
+    store = AssetStore(tmp_path / "data")
+    buf1, buf2 = io.BytesIO(), io.BytesIO()
+    Image.new("RGB", (64, 64), (200, 10, 10)).save(buf1, format="PNG")
+    Image.new("RGB", (64, 64), (10, 10, 200)).save(buf2, format="PNG")
+    m1 = store.ingest_image_bytes(buf1.getvalue(), filename="a.png")
+    m2 = store.ingest_image_bytes(buf2.getvalue(), filename="b.png")
+
+    conv = Conversation(
+        conversation_id="llava_inline_check",
+        turns=[
+            Turn(
+                turn_id="t1",
+                role="user",
+                parts=[
+                    TextPart(text="Alpha "),
+                    AssetPart(asset_id=m1.asset_id),
+                    TextPart(text=" plus Beta "),
+                    AssetPart(asset_id=m2.asset_id),
+                    TextPart(text=" equals?"),
+                ],
+            )
+        ],
+    )
+    compiled_inline = compile_conversation(conv, CompileConfig(layout="interleaved", indexing="explicit_tags"))
+    prompt_inline, imgs_inline = _prepare_prompt_and_images(
+        compiled_inline, None, "llava_chatml", store, "max1568_rgb_q85_whitebg"
+    )
+    assert len(imgs_inline) == 2
+    # Must NOT hoist <image><image> to prefix — 'plus Beta' must sit strictly between the two <image> tags!
+    first_img = prompt_inline.index("<image>")
+    second_img = prompt_inline.rindex("<image>")
+    mid_span = prompt_inline[first_img + len("<image>") : second_img]
+    assert "plus Beta" in mid_span
+
+
+
+
+

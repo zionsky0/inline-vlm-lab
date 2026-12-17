@@ -205,11 +205,12 @@ def run_training(cfg: TrainConfig, *, smoke_test: bool = False, force: bool = Fa
 
         for idx in order:
             sample = samples[idx]
+            target_str = sample.get("target_text", sample["expected_answer"])
             messages, images = compiled_turns_to_qwen_messages(
                 sample["compiled_turns"],
                 asset_store,
                 cfg.rendition_profile,
-                assistant_answer=sample["expected_answer"],
+                assistant_answer=target_str,
             )
             prompt_str = processor.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=False
@@ -243,9 +244,9 @@ def run_training(cfg: TrainConfig, *, smoke_test: bool = False, force: bool = Fa
                     )
                 unmasked_ids = [tok for tok in labels_list if tok != -100]
                 decoded_target = tokenizer.decode(unmasked_ids, skip_special_tokens=True).strip()
-                assert decoded_target == sample["expected_answer"].strip(), (
+                assert decoded_target == target_str.strip(), (
                     f"Loss mask decode mismatch: got '{decoded_target}', "
-                    f"expected '{sample['expected_answer'].strip()}'."
+                    f"expected '{target_str.strip()}'."
                 )
                 print(
                     f"[ASSERT OK] sample={sample['sample_id']} imgs={len(images)} "
