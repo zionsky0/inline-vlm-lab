@@ -1,0 +1,5 @@
+{
+  "job_name": "muir240_cot_qwen3b_interleaved_idx",
+  "samples": 240,
+  "acc": 0.3833
+}

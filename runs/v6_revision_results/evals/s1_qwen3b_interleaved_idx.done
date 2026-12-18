@@ -1,0 +1,5 @@
+{
+  "job_name": "s1_qwen3b_interleaved_idx",
+  "samples": 190,
+  "acc": 0.4842
+}

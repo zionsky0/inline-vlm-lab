@@ -1,0 +1,5 @@
+{
+  "job_name": "muir720_qwen3b_batched_idx",
+  "samples": 720,
+  "acc": 0.4014
+}

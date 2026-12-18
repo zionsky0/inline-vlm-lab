@@ -1,0 +1,5 @@
+{
+  "job_name": "oracle_qwen3b_cot_batched_idx",
+  "samples": 240,
+  "acc": 0.2958
+}

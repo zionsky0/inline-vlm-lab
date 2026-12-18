@@ -13,6 +13,7 @@ __pycache__/
 data/
 benchmarks/datasets/
 runs/ui_experiments.jsonl
+runs/.s1_eval_meta_cache.json
 
 # Large binary weights, archives & redundant HF tokenizer blobs in runs/
 *.zip

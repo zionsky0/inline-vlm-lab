@@ -1,0 +1,5 @@
+{
+  "job_name": "s1_llava7b_n24_batched_prefix_idx",
+  "samples": 70,
+  "acc": 0.1143
+}

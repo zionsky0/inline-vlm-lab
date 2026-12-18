@@ -418,6 +418,294 @@ def test_cross_arch_vlm_probe_preserves_llava_chatml_inline_slots(tmp_path: Path
     assert "plus Beta" in mid_span
 
 
+def test_strict_parsers_reject_sign_decimal_negation_and_truncated_cot() -> None:
+    from core.providers.hf_probe import (
+        aggregate_attention_by_spans,
+        classify_prediction,
+        extract_cot_final_integer,
+        extract_direct_number,
+    )
+
+    # 1. Sign & decimal adversarial guards (Reviewer Critique #6)
+    assert classify_prediction("-42", "42", [], answer_mode="direct") == (False, False)
+    assert classify_prediction("42", "-42", [], answer_mode="direct") == (False, False)
+    assert classify_prediction("2.5", "2", [], answer_mode="direct") == (False, False)
+    assert classify_prediction("3 - 6 = -3", "3", ["-3"], answer_mode="direct") == (False, True)
+    assert classify_prediction("It is not 42, the answer is 19.", "42", ["19"], answer_mode="direct") == (False, True)
+    assert classify_prediction("It is not 42, the answer is 19.", "19", ["42"], answer_mode="direct") == (True, False)
+    assert classify_prediction("The answer is not 42.", "42", [], answer_mode="direct") == (False, False)
+    assert extract_direct_number("C2-3697", expect_4digit_code=True) == "3697"
+    assert classify_prediction("C2-3697", "3697", ["1234"], answer_mode="direct") == (True, False)
+    assert classify_prediction("The 4-digit code shown on Item 10 is 10:3719.", "3719", ["1234"], answer_mode="direct") == (True, False)
+    assert classify_prediction("There are no cells that differ between Grid 4 and Grid 3.", "4", [], answer_mode="direct") == (False, False)
+
+    # 2. Strict terminal CoT marker guard (no bare last-integer fallback when truncated)
+    truncated_cot = "Operands: #1=14, #2=42\nStep 1: 14 + 28 = 42"
+    assert extract_cot_final_integer(truncated_cot) is None
+    assert classify_prediction(truncated_cot, "42", ["14"], answer_mode="cot") == (False, False)
+    assert extract_cot_final_integer(truncated_cot, allow_fallback=True) == "42"
+    assert classify_prediction("Step 1: 14 + 28 = 42\nAnswer: 42.5", "42", [], answer_mode="cot") == (False, False)
+    assert classify_prediction("Step 1: 14 + 28 = 42\nFinal Answer: -42", "-42", ["42"], answer_mode="cot") == (True, False)
+    assert classify_prediction("Therefore, the final answer is `-40`.", "-40", ["40"], answer_mode="cot") == (True, False)
+    assert classify_prediction(r"Therefore, the answer is \( 56 \).", "56", ["65"], answer_mode="cot") == (True, False)
+
+    # 3. Target-image grounding metrics in aggregate_attention_by_spans (Reviewer Critique #3)
+    # 2 heads, 1 query, seq_len=6, 3 image spans: [0,2), [2,4), [4,6); target_slot = 1
+    fake_attn = [
+        [[0.05, 0.05, 0.60, 0.20, 0.05, 0.05]],  # head 0 focuses on span 1 (mass 0.80 / 1.00)
+        [[0.10, 0.00, 0.50, 0.20, 0.10, 0.10]],  # head 1 focuses on span 1 (mass 0.70 / 1.00)
+    ]
+    res = aggregate_attention_by_spans(fake_attn, [(0, 2), (2, 4), (4, 6)], target_slot=1)
+    assert res["target_image_mass"] == pytest.approx(0.75, abs=1e-5)
+    assert res["target_image_share"] == pytest.approx(0.75, abs=1e-5)
+    assert res["head_query_top1_target_acc"] == pytest.approx(1.0, abs=1e-5)
+    assert res["layer_top1_is_target"] == 1
+
+
+def test_mrope_posgap_intervention_and_v6_oracle_and_muir_cot_builders(tmp_path: Path) -> None:
+    import copy
+
+    from core.compiler import compile_turn
+    from core.ir import AssetPart, CompileConfig, CompiledTextPart, TextPart, Turn
+    from core.providers.hf_probe import apply_mrope_boundary_posgap, install_qwen_mrope_posgap
+    from training.dataset_v3_cot import generate_v3_cot_curriculum
+    from training.dataset_v5_muirbench import build_muir_conversation
+    from training.suite_v6_revision import (
+        build_muirbench_cot_dataset,
+        build_oracle_v3_datasets,
+        run_v6_revision_suite,
+    )
+
+    # 1. Verify batched_suffix places full text & question strictly before gallery with clean newline
+    turn = Turn(
+        turn_id="t1",
+        role="user",
+        parts=[
+            TextPart(text="Item 1 is "),
+            AssetPart(asset_id="aaaaaaaa11111111", fallback_text="item 1"),
+            TextPart(text=". Question: What is shown on Item 1?"),
+        ],
+    )
+    cs = compile_turn(turn, CompileConfig(layout="batched_suffix", indexing="explicit_tags"))
+    assert isinstance(cs.parts[0], CompiledTextPart)
+    assert "Question: What is shown on Item 1?\n[IMG_1]" in cs.parts[0].text
+    assert cs.parts[1].type == "asset"
+
+    # 2. Pure-Python tensor mock verifying apply_mrope_boundary_posgap preserves 2D geometry while stretching boundaries
+    class _ListTensor:
+        def __init__(self, data):
+            self.data = copy.deepcopy(data)
+
+        @property
+        def shape(self):
+            d, s = self.data, []
+            while isinstance(d, list):
+                s.append(len(d))
+                d = d[0] if d else None
+            return tuple(s)
+
+        def clone(self):
+            return _ListTensor(self.data)
+
+        def tolist(self):
+            return copy.deepcopy(self.data)
+
+        def _add_rec(self, node, delta: int):
+            if isinstance(node, list):
+                return [self._add_rec(x, delta) for x in node]
+            return node + delta
+
+        def __add__(self, delta: int):
+            return _ListTensor(self._add_rec(self.data, delta))
+
+        def __getitem__(self, idx):
+            if isinstance(idx, int):
+                res = self.data[idx]
+                return _ListTensor(res) if isinstance(res, list) else res
+            if isinstance(idx, tuple) and len(idx) == 3:
+                _, b_idx, sl = idx
+                return _ListTensor([ax[b_idx][sl] for ax in self.data])
+            raise TypeError(idx)
+
+        def __setitem__(self, idx, val):
+            raw = val.data if isinstance(val, _ListTensor) else val
+            if isinstance(idx, int):
+                self.data[idx] = copy.deepcopy(raw)
+                return
+            if isinstance(idx, tuple) and len(idx) == 3:
+                _, b_idx, sl = idx
+                for ax_i in range(len(self.data)):
+                    self.data[ax_i][b_idx][sl] = copy.deepcopy(raw[ax_i])
+                return
+            raise TypeError(idx)
+
+    inp = _ListTensor([[10, 11, 99, 99, 99, 99, 20, 21, 99, 99, 99, 99, 30, 31]])
+    t_axis = [0, 1, 2, 2, 2, 2, 4, 5, 6, 6, 6, 6, 8, 9]
+    h_axis = [0, 1, 2, 2, 3, 3, 4, 5, 6, 6, 7, 7, 8, 9]
+    w_axis = [0, 1, 2, 3, 2, 3, 4, 5, 6, 7, 6, 7, 8, 9]
+    pos0 = _ListTensor([[t_axis], [h_axis], [w_axis]])  # [3, 1, 14]
+    deltas0 = _ListTensor([[-4]])  # 9 + 1 - 14 = -4
+
+    pos_g, deltas_g = apply_mrope_boundary_posgap(pos0, deltas0, inp, image_pad_token_id=99, gap_delta=256)
+    for ax in range(3):
+        # Within-image 2D spatial diffs (H and W) must remain 100% invariant!
+        assert [pos_g.data[ax][0][i + 1] - pos_g.data[ax][0][i] for i in range(2, 5)] == [
+            pos0.data[ax][0][i + 1] - pos0.data[ax][0][i] for i in range(2, 5)
+        ]
+        assert [pos_g.data[ax][0][i + 1] - pos_g.data[ax][0][i] for i in range(8, 11)] == [
+            pos0.data[ax][0][i + 1] - pos0.data[ax][0][i] for i in range(8, 11)
+        ]
+    # Within-clause text diffs must remain +1
+    assert pos_g.data[0][0][1] - pos_g.data[0][0][0] == 1
+    assert pos_g.data[0][0][7] - pos_g.data[0][0][6] == 1
+    assert pos_g.data[0][0][13] - pos_g.data[0][0][12] == 1
+    # Cross-boundary jumps increase by +256 at all 4 boundaries (total shift = 1024)
+    assert pos_g.data[0][0][2] - pos_g.data[0][0][1] == 1 + 256
+    assert pos_g.data[0][0][6] - pos_g.data[1][0][5] == 1 + 256
+    assert deltas_g.data[0][0] == -4 + 4 * 256
+
+    # Verify re-entrancy guard prevents double-shifting when outer model delegates to inner model.model
+    class _Inner:
+        def get_rope_index(self, input_ids):
+            return pos0.clone(), deltas0.clone()
+
+    class _Outer:
+        def __init__(self):
+            self.model = _Inner()
+
+        def get_rope_index(self, input_ids):
+            return self.model.get_rope_index(input_ids)
+
+    outer = _Outer()
+    with install_qwen_mrope_posgap(outer, image_pad_token_id=99, gap_delta=256) as st:
+        _, d_out = outer.get_rope_index(inp)
+        assert st["call_count"] == 1
+        assert d_out.data[0][0] == -4 + 4 * 256
+    _, d_restored = outer.get_rope_index(inp)
+    assert d_restored.data[0][0] == -4
+
+    # 3. Verify Oracle-Operand Text-Only Study 3 dataset builder
+    data_dir = tmp_path / "v3_data"
+    _, v3_eval = generate_v3_cot_curriculum(
+        tmp_path / "v3_ds",
+        train_per_bucket=1,
+        eval_base_per_bucket=1,
+        train_counts=[3],
+        eval_counts=[3, 5],
+        seed=100,
+        data_dir=data_dir,
+    )
+    oracle_files = build_oracle_v3_datasets(
+        v3_eval,
+        tmp_path / "v3_oracle",
+        data_dir=data_dir,
+        train_per_bucket=1,
+        eval_base_per_bucket=1,
+        train_counts=[3],
+        eval_counts=[3, 5],
+        seed=100,
+    )
+    assert set(oracle_files.keys()) == {
+        "oracle_cot_interleaved_idx",
+        "oracle_cot_batched_idx",
+        "oracle_direct_interleaved_idx",
+        "oracle_direct_batched_idx",
+    }
+    o_rows = [json.loads(ln) for ln in oracle_files["oracle_cot_batched_idx"].read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert len(o_rows) == 3 * 2 * 1 * 2
+    assert all(r["n_images"] == 0 for r in o_rows)
+    assert all(all(p["type"] == "text" for p in r["conversation"]["turns"][0]["parts"]) for r in o_rows)
+    assert any("[Receipt " in r["conversation"]["turns"][0]["parts"][0]["text"] for r in o_rows)
+
+    # 4. Verify MuirBench CoT dataset builder & v6 dry-run plan
+    conv_m, topo_m = build_muir_conversation(
+        sample_id="muir_0001",
+        question="Compare <image> and <image>.",
+        options=["Same", "Different"],
+        asset_ids=["aaaaaaaa11111111", "bbbbbbbb22222222"],
+    )
+    muir_src = tmp_path / "muir_eval.jsonl"
+    muir_src.write_text(
+        json.dumps(
+            {
+                "sample_id": "muir_0001",
+                "task_type": "Difference Spotting",
+                "prompt_topology": topo_m,
+                "n_images": 2,
+                "conversation": conv_m.model_dump(mode="json"),
+                "expected_answer": "B",
+                "distractor_answers": ["A"],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    muir_cot = build_muirbench_cot_dataset(muir_src, tmp_path / "muir_cot.jsonl")
+    cot_row = json.loads(muir_cot.read_text(encoding="utf-8").strip())
+    assert "reason step by step" in cot_row["conversation"]["turns"][0]["parts"][0]["text"]
+    assert "Do not include any explanation" not in cot_row["conversation"]["turns"][0]["parts"][0]["text"]
+
+    plan = run_v6_revision_suite(exp_root=tmp_path / "v6_dry", dry_run=True)
+    assert plan["total_jobs"] == 49
+
+
+def test_tost_equivalence_subgroup_interaction_and_holm_multiplicity() -> None:
+    from training.master_analysis import (
+        _cluster_paired_inference,
+        _holm_bonferroni,
+        _student_t_cdf,
+        _subgroup_interaction_test,
+    )
+
+    # 1. Verify Student-t CDF against standard critical quantiles (df=30: t=2.042 -> ~0.975)
+    assert _student_t_cdf(0.0, 30) == pytest.approx(0.5, abs=1e-7)
+    assert _student_t_cdf(2.042272, 30) == pytest.approx(0.975, abs=1e-4)
+    assert _student_t_cdf(-2.042272, 30) == pytest.approx(0.025, abs=1e-4)
+
+    # 2. Verify TOST declares equivalence within +/-3 pp for tightly matched clusters, and NOT for noisy wide CIs
+    tight_clusters = {f"c{i}": [0.01 if i % 2 == 0 else -0.01] for i in range(80)}
+    res_tight = _cluster_paired_inference(tight_clusters, n_perm=1000, n_boot=2000)
+    assert res_tight["equiv_3pp"] is True
+    assert res_tight["p_tost_3pp"] < 0.001
+
+    noisy_clusters = {f"c{i}": [0.40 if i % 2 == 0 else -0.40] for i in range(20)}
+    res_noisy = _cluster_paired_inference(noisy_clusters, n_perm=1000, n_boot=2000)
+    assert res_noisy["p_cluster_perm"] == pytest.approx(1.0, abs=0.05)
+    assert res_noisy["equiv_3pp"] is False
+    assert res_noisy["p_tost_3pp"] > 0.20
+
+    # 3. Verify direct subgroup interaction test (Delta_inline - Delta_gallery) + within-mixed-task control
+    rows_i, rows_b = [], []
+    for k in range(30):
+        # Inline items: Interleaved wins 80% vs 20% (+60 pp)
+        rows_i.append({"sample_id": f"inl_{k}", "task_type": "Difference Spotting", "prompt_topology": "inline_interleaved", "exact_match": (k < 24)})
+        rows_b.append({"sample_id": f"inl_{k}", "task_type": "Difference Spotting", "prompt_topology": "inline_interleaved", "exact_match": (k < 6)})
+        # Gallery items in same mixed task: both 50% (0 pp)
+        rows_i.append({"sample_id": f"gal_{k}", "task_type": "Difference Spotting", "prompt_topology": "contiguous_gallery", "exact_match": (k < 15)})
+        rows_b.append({"sample_id": f"gal_{k}", "task_type": "contiguous_gallery_unused", "prompt_topology": "contiguous_gallery", "exact_match": (k < 15)})
+    inter = _subgroup_interaction_test(
+        rows_i,
+        rows_b,
+        inline_fn=lambda r: r["prompt_topology"] == "inline_interleaved",
+        gallery_fn=lambda r: r["prompt_topology"] == "contiguous_gallery",
+        n_perm=2000,
+        n_boot=1000,
+    )
+    assert inter["interaction_diff_pp"] == pytest.approx(60.0, abs=1e-2)
+    assert inter["p_interaction_perm"] < 0.005
+    assert inter["within_mixed_tasks"]["p_within_task_perm"] < 0.005
+
+    # 4. Verify Holm-Bonferroni step-down monotonicity
+    holm = _holm_bonferroni([
+        {"id": "h1", "raw_p": 0.001},
+        {"id": "h2", "raw_p": 0.020},
+        {"id": "h3", "raw_p": 0.040},
+    ])
+    assert [h["p_holm"] for h in holm] == [0.003, 0.04, 0.04]
+    assert all(h["reject_fwer_005"] for h in holm)
+
+
+
 
 
 

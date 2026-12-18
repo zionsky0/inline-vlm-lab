@@ -1,95 +1,61 @@
 # inline-vlm-lab
 
-**When does physical inline image interleaving actually matter in Vision-Language Models?**
+**When Does Image Interleaving Help? A Controlled Study of Layout, Indexing, and Reasoning in Vision–Language Models**
 
-Standard multimodal chat UIs, SDK wrappers, and even official HuggingFace `chat_template`s strip user-placed inline images out of their sentences and hoist them into a contiguous prefix gallery (`[IMG_1]...[IMG_k] <text>`). **`inline-vlm-lab`** is a layout-agnostic Intermediate Representation (IR) prompt compiler, multi-seed QLoRA training suite, and memory-safe $\mathcal{O}(|Q_{\text{target}}| \cdot L)$ layer-by-layer attention-probing harness built to factorially decouple **sequence topology** (`interleaved` vs. `batched_prefix`) from **symbolic indexing** (`explicit_tags` `[IMG_k]` vs. `none`).
+Standard multimodal chat UIs, SDK wrappers, and even official HuggingFace `chat_template`s routinely strip user-placed inline images out of their clauses and hoist them into a contiguous prefix gallery (`[IMG_1]...[IMG_k] <text>`). **`inline-vlm-lab`** is a layout-agnostic Intermediate Representation (IR) prompt compiler, multi-seed QLoRA training suite, MRoPE position-ID intervention harness, and sliced eager-attention probe built to factorially decouple **sequence layout** (`interleaved`, `batched_prefix`, `batched_suffix`), **symbolic indexing** (`explicit_tags` `[IMG_k]` vs. `none`), and **verbalized reasoning budgets** (`direct` vs. `CoT`).
 
-Across **5 empirical studies**, **20,690 clean model-sample evaluations**, **91 evaluation runs**, **15 matched QLoRA adapters** (`3` Study 1 + `6` Study 2 + `6` Study 3), and **5 multimodal models** (`Qwen2.5-VL-3B`, `Qwen2.5-VL-7B`, `SmolVLM2-2.2B`, `LLaVA-Interleave-7B`, and `Gemini 3.5 Flash`), we establish a predictive **Three-Regime Boundary Law** for multimodal interleaving, cross-architecture 1D-RoPE vs. 3D-MRoPE depth localization, and real-world topological dissociation on 12-task `MuirBench`.
+Across **6 empirical studies and mechanistic suites** (**`37,320` clean model-sample evaluations** across **`140` evaluation runs**, **`15` matched QLoRA adapters**, and **`5` multimodal models**: `Qwen2.5-VL-3B`, `Qwen2.5-VL-7B`, `SmolVLM2-2.2B`, `LLaVA-Interleave-7B`, and `Gemini 3.5 Flash`)—evaluated over **$K = 190$** independent synthetic multi-image problems (Studies 1 & 4), **$K = 120$** unique base problems ($n = 240$ counterbalanced twins; Studies 2 & 3 + Oracle controls), **$K = 120$** real-world `MuirBench` counterpart pairs ($n = 240$; Study 5 + Within-Model Reasoning-Budget study), and **$K = 360$** high-power `MuirBench` counterpart pairs ($n = 720$; Expanded Study 5b)—we show that **interleaving materially improves performance without explicit indexing, and on smaller (`3B`) models retains a statistically significant advantage even after `[IMG_k]` indexing on both synthetic and real-world inline tasks, whereas `7B+` scale or verbalized CoT scratchpads combined with indexing attenuate layout sensitivity at a `2.5×–3.8×` latency and `33.3×` BPE output-token cost**.
 
-- **Compiled Conference Paper (PDF):** [`paper/latex/main.pdf`](paper/latex/main.pdf) ([LaTeX source](paper/latex/main.tex), [BibTeX](paper/latex/references.bib))
+- **Compiled Conference Paper (PDF):** [`paper/latex/main.pdf`](paper/latex/main.pdf) ([Double-Blind Anonymous PDF](paper/latex/main_anonymous.pdf), [LaTeX source](paper/latex/main.tex), [BibTeX](paper/latex/references.bib))
 - **Full Technical Markdown Manuscript:** [`paper/inline_positional_grounding.md`](paper/inline_positional_grounding.md)
-- **Single Source of Truth Statistics (McNemar + Cluster Permutation & Bootstrap CIs):** [`runs/master_stats.json`](runs/master_stats.json)
+- **Single Source of Truth Statistics (Strict Validated Parsers, Exact BPE Tokens, Cluster Permutations, Schuirmann TOST, Interactions, & Holm–Bonferroni):** [`runs/master_stats.json`](runs/master_stats.json)
 
-![Three-Regime Accuracy-Token Trade-off and Conserved 36-Layer Entropy Compression Across Domains](paper/figures/fig4_three_regime_synthesis.png)
+![Accuracy vs. Exact Tokenizer Output Length and Within-Model Direct vs. CoT Reasoning on MuirBench](paper/figures/fig4_three_regime_synthesis.png)
 
 ---
 
-## Headline Findings: The Three-Regime Boundary Law
+## Headline Empirical & Mechanistic Findings (Strict Validated Rescoring)
 
-| Regime & Study | Model / Supervision | Batched Prefix | Inline Interleaved | Paired Finding (Exact McNemar $p$ & Cluster Perm $p_{\text{clust}}$) |
+| Setting & Study ($K$ Independent Clusters) | Model / Intervention | Batched Gallery | Inline Interleaved | Statistical Inference ($p_{\text{clust}}$, Holm–Bonferroni $p_{\text{Holm}}$, TOST, or Interaction) |
 |---|---|---:|---:|---|
-| **Regime I · Zero-Shot Untagged** (Study 1, $n=190$) | `Qwen2.5-VL-3B` | 27.4% | **47.4%** | **+20.0 pp** ($41:3$, **$p = 1.62 \times 10^{-9}$**) |
-| **Regime I · Zero-Shot `[IMG_k]`** (Study 1, $n=190$) | `Qwen2.5-VL-3B` | 37.9% | **47.9%** | **+10.0 pp** ($22:3$, **$p = 1.57 \times 10^{-4}$**; OOD $N_{\text{img}}=10$: **47.5%** vs. 25.0%) |
-| **Regime I · Zero-Shot CoT Untagged** (Study 3, $n=240$) | `Qwen2.5-VL-3B` / `7B` | 17.1% / 53.3% | **38.3% / 62.1%** | **+21.3 pp** ($p = 5.19 \times 10^{-9}$, $p_{\text{clust}} = 2 \times 10^{-5}$) / **+8.8 pp** ($p = 0.020$, receipts **+27.5 pp**) |
-| **Regime I · Real-World `MuirBench` Inline Tasks** ($n=124$) | `Qwen2.5-VL-3B` (`none`) | 32.3% | **49.2%** | **+16.9 pp** ($p = 0.0011$, **$p_{\text{clust}} = 0.0020$**; Gallery controls $n=116$: $p_{\text{clust}} = 0.21$) |
-| **Regime I · Real-World `MuirBench` HF Bug Fix** ($n=124$) | `LLaVA-Interleave-7B` (`none`) | 24.2% (HF hoist) | **38.7%** (ChatML fix) | **+14.5 pp** ($p = 0.0039$, **$p_{\text{clust}} = 0.0024$**; Gallery controls $n=116$: **34.5% vs. 33.6%, $p_{\text{clust}} = 1.00$**) |
-| **Regime II · 1-Token Direct QLoRA** (Study 2, `3 seeds`) | `Qwen2.5-VL-3B` (`inline_ops`) | 9.6% ± 2.6% | **12.5% ± 0.6%** | **+2.9 pp** across inline chains ($p = 0.0385$, **$p_{\text{clust}} = 0.0472$**); `svhn_arith` **+3.8 pp** (`6.7%` vs. `2.9%`); $3.6\times$ lower seed SD |
-| **Regime III · CoT Scratchpad QLoRA** (Study 3, `3 seeds`) | `Qwen2.5-VL-3B` ($\sim 35$ tok) | 67.6% ± 1.3% | **68.3% ± 0.4%** | **$7.0\times$ leap** over Study 2 ($93.3\%$ at $N_{\text{img}}=5$); symbolic dereferencing equalizes inline ops ($p_{\text{clust}}=1.00$) |
-| **Regime III · CoT Test-Layout Receipt Binding** ($n=480$) | All 6 CoT QLoRA Adapters | 97.1% (`466/480`) | **100.0% (`480/480`)** | Inline `Receipt k:` test headers eliminate cross-receipt swaps ($p = 1.22 \times 10^{-4}$, **$p_{\text{clust}} = 0.0039$**) |
-| **Regime III · Frontier CoT `2×2` Sweep** (Study 3, $n=240$/arm) | `Gemini 3.5 Flash` | 85.0% (`B-Idx`) / 81.2% (`B-None`) | **83.8% (`I-Idx`) / 81.2% (`I-None`)** | Regime III invariance ($p_{\text{clust}} \ge 0.69$); `[IMG_k]` tags lift `svhn_arith` **+8.8 pp** (`88.8%` vs. `80.0%`) & $N_{\text{img}}=9$ **+8.3 pp** |
-| **Regime III · Frontier Real-World `MuirBench`** (Study 5, $n=240$/arm) | `Gemini 3.5 Flash` ($\sim 5\,\text{s}$ thinking) | 80.4% (`B-Idx`) / 81.7% (`B-None`) | **80.8% (`I-Idx`) / 80.0% (`I-None`)** | Internal thinking tokens buy layout invariance ($p_{\text{clust}} \ge 0.34$) at $\sim 30\times$ higher latency than single-pass Regime I |
+| **Setting 1 · Zero-Shot Untagged** (Study 1, $K=190$) | `Qwen2.5-VL-3B` | 26.8% | **47.4%** | **+20.5 pp** ($42:3$, $p = 8.65 \times 10^{-10}$, **$p_{\text{Holm}} < 10^{-6}$**) |
+| **Setting 1 · Zero-Shot `[IMG_k]`** (Study 1, $K=190$) | `Qwen2.5-VL-3B` | 37.4% | **47.9%** | **+10.5 pp** ($23:3$, $p = 8.80 \times 10^{-5}$, **$p_{\text{Holm}} = 9.7 \times 10^{-4}$**) |
+| **Mechanistic · Pure MRoPE Boundary PosGap** ($K=190$) | `Qwen2.5-VL-3B` (`I-Idx`, identical `input_ids` & causal mask) | 36.3% (`+256`) / 26.3% (`+1024`) | **48.4%** ($\Delta_{\text{pos}}=0$) | **-12.1 pp** at `+256` ($p = 1.55 \times 10^{-6}$) and **-22.1 pp** at `+1024` ($p = 1.31 \times 10^{-10}$, **$p_{\text{Holm}} < 10^{-6}$**) |
+| **Mechanistic · Causal Flow (`B-Suf` vs `B-Pre`)** ($K=190$) | `Qwen2.5-VL-3B` (`Text -> Imgs` vs `Imgs -> Text`) | 37.4% (`B-Pre`) | **44.2%** (`B-Suf`) | **+6.8 pp** from leftward causal instruction access ($p = 0.0146$); untagged **+9.5 pp** (`35.8%` vs `26.3%`, $p = 1.2 \times 10^{-4}$) |
+| **Setting 1 · Expanded `MuirBench` Untagged Inline** ($n=358, K=179$) | `Qwen2.5-VL-3B` ($n=720$ total) | 32.7% | **48.6%** | **+15.9 pp** ($p_{\text{clust}} = 0.0001$, **$p_{\text{Holm}} = 0.001$**); **Interaction $\Delta_{\text{inl}} - \Delta_{\text{gal}} = +12.9\text{ pp}$ ($p = 0.0005$)** |
+| **Setting 1 · Expanded `MuirBench` `[IMG_k]` Inline** ($n=358, K=179$) | `Qwen2.5-VL-3B` ($n=720$ total) | 43.9% | **50.8%** | **+7.0 pp** (`[+2.2, +11.7]` pp, $p_{\text{clust}} = 0.0077$, **$p_{\text{Holm}} = 0.0385$**); Gallery TOST $\pm 5\text{ pp}$ $p = 0.011$ |
+| **Setting 1 · `LLaVA-Interleave-7B` HF Template Fix** ($n=124, K=62$) | `LLaVA-Interleave-7B` (`none`) | 24.2% (HF hoist) | **38.7%** (ChatML fix) | **+14.5 pp** ($p_{\text{clust}} = 0.0025$, **$p_{\text{Holm}} = 0.020$**); **Interaction $\Delta_{\text{inl}} - \Delta_{\text{gal}} = +13.7\text{ pp}$ ($p = 0.0092$)** |
+| **Setting 2 · Direct Zero-Scratchpad QLoRA** ($n=480, K=80$) | `Qwen2.5-VL-3B` (`2.59` BPE tok, `max_new=16`) | 8.3% ± 1.4% | **10.6% ± 0.6%** | `+2.3 pp` pooled inline ($p_{\text{clust}} = 0.119$, $p_{\text{Holm}} = 0.357$; `svhn_arith` `+4.2 pp`, unadj. $p_{\text{clust}} = 0.047$) |
+| **Setting 3 · CoT Scratchpad QLoRA** ($n=720, K=120$) | `Qwen2.5-VL-3B` (`86.4` BPE tok, `33.3×` tokens) | 65.4% ± 1.1% | **66.0% ± 0.2%** | **TOST equivalent within $\pm 3.0\text{ pp}$** ($p_{\text{TOST}} = 0.00024$; inline ops $\Delta = -0.2\text{ pp}$, $p_{\text{TOST}} = 0.0009$) |
+| **Setting 3 · CoT Test-Layout Receipt Headers** ($n=480, K=40$) | All 6 CoT QLoRA Adapters | 97.1% (`466/480`) | **100.0% (`480/480`)** | **+2.9 pp** (`0` observed swaps inline; $9:0$ discordant clusters, $p_{\text{clust}} = 0.0039$, **$p_{\text{Holm}} = 0.0234$**) |
+| **Within-Model `MuirBench` CoT vs. Direct** ($n=124, K=62$) | `Qwen2.5-VL-3B` vs. `7B` (identical T4 GPU) | `3B` CoT `B-None`: 33.1% / `7B`: **60.5%** | `3B` CoT `I-None`: **51.6%** / `7B`: 55.6% | `3B` CoT narrows `[IMG_k]` gap (`+2.4 pp`) but NOT untagged (`+18.6 pp`, $p_{\text{clust}}=0.0015$); `7B` CoT closes both at `2.5×–3.8×` latency |
 
-![Real-World MuirBench Topological Dissociation and 4-Architecture Layer-Entropy Compression](paper/figures/fig3_muirbench_realworld_dissociation.png)
-
----
-
-## Four Core Contributions
-
-1. **Three-Regime Boundary Law:** Reconciles when physical interleaving yields large accuracy gains at zero token cost (**Regime I**: unindexed/zero-shot UIs and real-world inline `MuirBench`), when it provides a modest but consistent fine-tuned advantage near the single-token working-memory floor (**Regime II**: direct-readout QLoRA on inline operators, $+2.9$ pp, $p_{\text{clust}} = 0.0472$, $3.6\times$ lower seed SD), and when verbalized `[IMG_k]` operand scratchpads absorb operator distance at a $\sim 35\times$ output-token cost while still relying on inline headers for multi-document grounding (**Regime III**: $p_{\text{clust}} = 0.0039$).
-2. **Cross-Architecture 1D-RoPE vs. 3D-MRoPE Probing (Study 4):** Demonstrates universal cross-image attention-entropy compression across `Qwen2.5-VL-3B` (36L, 3D MRoPE), `Qwen2.5-VL-7B` (28L, 3D MRoPE), `SmolVLM2-2.2B` (24L, 1D RoPE + $81$-tok/img pixel-shuffle), and `LLaVA-Interleave-7B` (32L, 1D RoPE + $729$-tok/img patch MLP), contrasting sharp 3D-MRoPE **Band I (`0–10%` depth) + Band II (`35–60%` depth)** bimodality against `SmolVLM2`'s broad `0–33%` 1D-RoPE early plateau.
-3. **Production HuggingFace Template Bug Discovery:** Our runtime `input_ids` visual-span topology guard (`core/providers/vlm_probe.py`) uncovered a silent prefix-hoisting Jinja loop in `llava-hf/llava-interleave-qwen-7b-hf`'s bundled `chat_template` that destroys `-14.5` pp ($p = 0.0039$, $p_{\text{clust}} = 0.0024$) on inline-interleaved real-world `MuirBench` tasks (`+40.0` pp recovered on `Geographic Understanding`, `+30.0` pp on `Diagram Understanding`).
-4. **Domain-Invariant 36-Layer Signature:** Across synthetic geometric cards (Study 1), synthetic street plaques & dense receipts (Study 2), Chain-of-Thought QLoRA (Study 3), and real-world `MuirBench` photographs (Study 5), `Qwen2.5-VL-3B` consistently sharpens cross-modal attention in **Band I (`0–10%` depth, Layers 0–3)** and **Band II (`35–60%` depth, Layers 13–21)**.
+![Real-World MuirBench Topological Dissociation (n=240) and High-Power Expanded MuirBench (n=720)](paper/figures/fig3_muirbench_realworld_dissociation.png)
 
 ---
 
-## Repository Structure
+## Core Contributions
 
-```text
-inline-vlm-lab/
-├── core/
-│   ├── ir.py & compiler.py          # Canonical Conversation IR & 2x2 factorial prompt compiler
-│   └── providers/
-│       ├── hf_probe.py              # Qwen2.5-VL sliced O(|Q| x L) probe + strict Direct/CoT/MCQ parsers
-│       ├── vlm_probe.py             # Cross-arch probe (Qwen2.5-VL, SmolVLM2, LLaVA-Interleave ChatML fix)
-│       └── gemini.py                # Header-authenticated Frontier Gemini API provider
-├── training/
-│   ├── config.py & masking.py       # Pinned 256-tok visual parity & post-expansion assistant loss masking
-│   ├── train.py                     # 4-bit NF4 QLoRA trainer (layout-neutral target_text supervision)
-│   ├── dataset.py & suite.py        # Study 1 (4-task diagnostic scaling N_img=2..10)
-│   ├── dataset_v2.py & suite_v2.py  # Study 2 (3-seed counterbalanced Direct-Readout QLoRA)
-│   ├── dataset_v3_cot.py & suite_v3_cot.py  # Study 3 (1:1 paired CoT scratchpad 3-seed QLoRA + 7B)
-│   ├── dataset_v5_muirbench.py & suite_v4_v5.py # Studies 4 & 5 (1D/3D-RoPE + 12-task MuirBench)
-│   └── master_analysis.py           # Unified 5-study cluster-robust aggregator & PNG/PDF figure generator
-├── benchmarks/
-│   └── run_frontier_api.py          # Resumable async Frontier API factorial runner
-├── runs/
-│   ├── master_stats.json            # Single source of truth across all 20,690 clean evaluations
-│   ├── t4_massive_results/          # Study 1 logs & mechanistic report
-│   ├── v2_results/                  # Study 2 Direct-Readout 3-seed & 7B logs
-│   ├── v3_cot_results/              # Study 3 CoT 3-seed, 7B, & complete 2x2 Gemini 3.5 Flash logs
-│   └── v4_v5_results/               # Studies 4 & 5 Cross-Arch & MuirBench (open-weight + Gemini) logs
-└── paper/
-    ├── inline_positional_grounding.md # Full 5-study Markdown manuscript
-    ├── figures/                     # 300-DPI PNG + vector PDF publication figures
-    └── latex/
-        ├── main.tex & references.bib  # Venue-compliant two-column conference LaTeX source (with \ifanonymous toggle)
-        └── main.pdf                 # Compiled conference PDF
-```
+1. **Controlled Empirical Framework & High-Power Natural-Image Evidence ($n=720$):** Disentangles layout, explicit `[IMG_k]` indexing, verbalized reasoning budgets, and model scale across `37,320` evaluations. Scaling `MuirBench` $3\times$ to $n=720$ ($K=360$ pairs) establishes that `Qwen2.5-VL-3B` retains a significant **`+7.0 pp` inline-task advantage even after explicit `[IMG_k]` tagging** ($p_{\text{clust}} = 0.0077, p_{\text{Holm}} = 0.0385$), whereas `Qwen2.5-VL-7B` (`-0.3 pp`) resolves tagged indirection directly.
+2. **Causal Decomposition of Rotary Distance vs. Leftward Instruction Flow:** Injecting controlled MRoPE boundary position gaps ($\Delta_{\text{pos}} \in \{+256, +1024\}$) into `I-Idx` while holding `input_ids`, causal attention mask, single labels, and 2D patch geometry 100% invariant degrades accuracy monotonically (`48.4% -> 36.3% -> 26.3%`, $p = 1.31 \times 10^{-10}$) and collapses deep-layer queried target-image attention share by `-13.3 pp` peak, while comparing `batched_suffix` (`Text -> Gallery`, `44.2%`) against `batched_prefix` (`Gallery -> Text`, `37.4%`, $p = 0.0146$) isolates leftward causal instruction availability.
+3. **Target-Image Attention Grounding, Unnormalized Visual Mass, & Validated Parser Audit:** Goes beyond image-span entropy to measure attention mass on the **queried target image $k^*$**, showing `51%–86%` higher total unnormalized visual attention mass inline across all four open-weight models and demonstrating via a 20,690-row strict parser audit (`0.875%` changed decisions) that `LLaVA-Interleave-7B`'s apparent `-5.8 pp` synthetic anomaly was a legacy substring-matching artifact (`10.5%` vs. `9.5%` under strict scoring, $p=0.79$; `11.4%` vs. `11.4%` on the matched $N \in \{2,4\}$ probed subset).
+4. **Exact BPE Token Accounting, Oracle Text-Only Controls, & Within-Model Reasoning Budgets:** Replaces character heuristics with exact HuggingFace BPE token counts (`86.4` vs. `2.59` BPE tokens = `33.3×`), pairs conditional CoT accuracy ($\Pr(\text{Correct}\mid\text{Operands Exact}) = 97.3\%$ ID vs. $12.0\%$ OOD) with lossless **Oracle-Operand Text-Only** controls (`2.9%` Direct; `47.1%` inline vs. `29.6%` prefix CoT), and measures within-model Direct vs. CoT latency and layout sensitivity on identical T4 hardware.
 
 ---
 
 ## Reproducibility Quickstart
 
 ```bash
-# 1. Install dependencies & run all 21 unit and topology-guard tests
+# 1. Install dependencies & run all 24 unit, parser, PosGap, TOST, interaction, and Holm tests
 uv sync --extra dev
 uv run pytest -v
 
-# 2. Recompute unified 5-study statistics (runs/master_stats.json) & regenerate all PNG/PDF figures
-uv run --with matplotlib python -m training.master_analysis
+# 2. Recompute unified statistics (runs/master_stats.json) & regenerate all 300-DPI PNG/PDF figures
+uv run --with matplotlib --with tokenizers python -m training.master_analysis
 
 # 3. Reproduce GPU suites on a single 16 GB GPU (e.g., NVIDIA Tesla T4)
 python -m training.suite_v2 --exp-root runs/v2_results --seeds 42 43 44 --epochs 2
 python -m training.suite_v3_cot --exp-root runs/v3_cot_results --seeds 42 43 44 --epochs 2
 python -m training.suite_v4_v5 --exp-root runs/v4_v5_results --muir-per-task 20
+python -m training.suite_v6_revision --exp-root runs/v6_revision_results --muir-expanded-per-task 60
 ```
