@@ -20,6 +20,7 @@ import argparse
 import io
 import json
 import os
+import time
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -278,6 +279,7 @@ def evaluate_cross_arch(
 
                 padded_len = int(inputs["input_ids"].shape[1])
                 inputs_dev = {k: v.to(device) if hasattr(v, "to") else v for k, v in inputs.items()}
+                t0 = time.perf_counter()
                 with torch.no_grad():
                     gen_ids = model.generate(
                         **inputs_dev,
@@ -285,9 +287,11 @@ def evaluate_cross_arch(
                         do_sample=False,
                         use_cache=True,
                     )
+                per_item_ms = round((time.perf_counter() - t0) * 1000.0 / max(1, len(chunk)), 2)
 
                 for b_idx, sample in enumerate(chunk):
                     pred = tokenizer.decode(gen_ids[b_idx, padded_len:], skip_special_tokens=True).strip()
+                    bpe_gen_tokens = len(tokenizer.encode(pred, add_special_tokens=False)) if pred else 0
                     expected = sample["expected_answer"]
                     exact, is_swap = classify_prediction(
                         pred, expected, sample.get("distractor_answers", []), answer_mode=answer_mode
@@ -320,6 +324,10 @@ def evaluate_cross_arch(
                         "attribute_swap": is_swap,
                         "operand_exact_match": op_exact,
                         "operand_slot_acc": op_slot_acc,
+                        "target_slot": sample.get("target_slot"),
+                        "max_new_tokens": max_new_tokens,
+                        "gen_tokens": bpe_gen_tokens,
+                        "latency_ms": per_item_ms,
                         "seq_len": padded_len,
                         "num_visual_spans": int(sample["n_images"]),
                         "mean_layer_entropy": None,
@@ -397,6 +405,7 @@ def evaluate_cross_arch(
 
         seq_len = len(input_ids_list)
         target_q_indices = list(range(max(0, seq_len - 4), seq_len))
+        target_slot = sample.get("target_slot")
         inputs_dev = {k: v.to(device) if hasattr(v, "to") else v for k, v in inputs.items()}
 
         layer_summaries: list[dict[str, Any]] = []
@@ -409,7 +418,9 @@ def evaluate_cross_arch(
                     if isinstance(output, tuple) and len(output) >= 2 and output[1] is not None:
                         attn_out, attn_weights = output[0], output[1]
                         sliced = attn_weights[0, :, target_q_indices, :]
-                        summary = aggregate_attention_by_spans(sliced, visual_spans)
+                        summary = aggregate_attention_by_spans(
+                            sliced, visual_spans, target_slot=target_slot
+                        )
                         summary["layer"] = layer_idx
                         layer_summaries.append(summary)
                         return (attn_out, None) + output[2:]
@@ -444,6 +455,7 @@ def evaluate_cross_arch(
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
 
+        t0 = time.perf_counter()
         with torch.no_grad():
             gen_ids = model.generate(
                 **inputs_dev,
@@ -451,8 +463,10 @@ def evaluate_cross_arch(
                 do_sample=False,
                 use_cache=True,
             )
+        latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         gen_tail = gen_ids[0, seq_len:]
         pred = tokenizer.decode(gen_tail, skip_special_tokens=True).strip()
+        bpe_gen_tokens = len(tokenizer.encode(pred, add_special_tokens=False)) if pred else 0
         expected = sample["expected_answer"]
         exact, is_swap = classify_prediction(
             pred,
@@ -488,6 +502,11 @@ def evaluate_cross_arch(
                 "depth_norm": round(ls["layer"] / max(1, num_layers - 1), 4),
                 "entropy": ls["mean_normalized_entropy"],
                 "visual_mass": ls["mean_total_visual_mass"],
+                "image_masses": ls["mean_mass_per_image"],
+                "target_image_mass": ls["target_image_mass"],
+                "target_image_share": ls["target_image_share"],
+                "head_query_top1_target_acc": ls["head_query_top1_target_acc"],
+                "layer_top1_is_target": ls["layer_top1_is_target"],
             }
             for ls in layer_summaries
         ]
@@ -511,6 +530,10 @@ def evaluate_cross_arch(
             "attribute_swap": is_swap,
             "operand_exact_match": op_exact,
             "operand_slot_acc": op_slot_acc,
+            "target_slot": target_slot,
+            "max_new_tokens": max_new_tokens,
+            "gen_tokens": bpe_gen_tokens,
+            "latency_ms": latency_ms,
             "seq_len": seq_len,
             "num_visual_spans": len(visual_spans),
             "mean_layer_entropy": round(mean_ent, 5) if mean_ent is not None else None,
@@ -545,7 +568,7 @@ def main() -> None:
     parser.add_argument("--job-name", required=True)
     parser.add_argument("--model-id", required=True)
     parser.add_argument("--eval-dataset", type=Path, required=True)
-    parser.add_argument("--layout", choices=["interleaved", "batched_prefix"], required=True)
+    parser.add_argument("--layout", choices=["interleaved", "batched_prefix", "batched_suffix"], required=True)
     parser.add_argument("--indexing", choices=["none", "explicit_tags"], default="explicit_tags")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--out", type=Path, required=True)

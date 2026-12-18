@@ -1,0 +1,2058 @@
+{
+  "muir_pair_map": {
+    "muir_0349": "muir_pair_0348_0349",
+    "muir_0348": "muir_pair_0348_0349",
+    "muir_0934": "muir_pair_0934_0935",
+    "muir_0935": "muir_pair_0934_0935",
+    "muir_0330": "muir_pair_0330_0331",
+    "muir_0331": "muir_pair_0330_0331",
+    "muir_0975": "muir_pair_0974_0975",
+    "muir_0974": "muir_pair_0974_0975",
+    "muir_0960": "muir_pair_0960_0961",
+    "muir_0961": "muir_pair_0960_0961",
+    "muir_0918": "muir_pair_0918_0919",
+    "muir_0919": "muir_pair_0918_0919",
+    "muir_0299": "muir_pair_0298_0299",
+    "muir_0298": "muir_pair_0298_0299",
+    "muir_0967": "muir_pair_0966_0967",
+    "muir_0966": "muir_pair_0966_0967",
+    "muir_0354": "muir_pair_0354_0355",
+    "muir_0355": "muir_pair_0354_0355",
+    "muir_0318": "muir_pair_0318_0319",
+    "muir_0319": "muir_pair_0318_0319",
+    "muir_2259": "muir_pair_2258_2259",
+    "muir_2258": "muir_pair_2258_2259",
+    "muir_2256": "muir_pair_2256_2257",
+    "muir_2257": "muir_pair_2256_2257",
+    "muir_2297": "muir_pair_2296_2297",
+    "muir_2296": "muir_pair_2296_2297",
+    "muir_2159": "muir_pair_2158_2159",
+    "muir_2158": "muir_pair_2158_2159",
+    "muir_2199": "muir_pair_2198_2199",
+    "muir_2198": "muir_pair_2198_2199",
+    "muir_2186": "muir_pair_2186_2187",
+    "muir_2187": "muir_pair_2186_2187",
+    "muir_2148": "muir_pair_2148_2149",
+    "muir_2149": "muir_pair_2148_2149",
+    "muir_2189": "muir_pair_2188_2189",
+    "muir_2188": "muir_pair_2188_2189",
+    "muir_2302": "muir_pair_2302_2303",
+    "muir_2303": "muir_pair_2302_2303",
+    "muir_2197": "muir_pair_2196_2197",
+    "muir_2196": "muir_pair_2196_2197",
+    "muir_0887": "muir_pair_0886_0887",
+    "muir_0886": "muir_pair_0886_0887",
+    "muir_0845": "muir_pair_0844_0845",
+    "muir_0844": "muir_pair_0844_0845",
+    "muir_0874": "muir_pair_0874_0875",
+    "muir_0875": "muir_pair_0874_0875",
+    "muir_0823": "muir_pair_0822_0823",
+    "muir_0822": "muir_pair_0822_0823",
+    "muir_0831": "muir_pair_0830_0831",
+    "muir_0830": "muir_pair_0830_0831",
+    "muir_0863": "muir_pair_0862_0863",
+    "muir_0862": "muir_pair_0862_0863",
+    "muir_0869": "muir_pair_0868_0869",
+    "muir_0868": "muir_pair_0868_0869",
+    "muir_0860": "muir_pair_0860_0861",
+    "muir_0861": "muir_pair_0860_0861",
+    "muir_0835": "muir_pair_0834_0835",
+    "muir_0834": "muir_pair_0834_0835",
+    "muir_0880": "muir_pair_0880_0881",
+    "muir_0881": "muir_pair_0880_0881",
+    "muir_0123": "muir_pair_0122_0123",
+    "muir_0122": "muir_pair_0122_0123",
+    "muir_0101": "muir_pair_0100_0101",
+    "muir_0100": "muir_pair_0100_0101",
+    "muir_0143": "muir_pair_0142_0143",
+    "muir_0142": "muir_pair_0142_0143",
+    "muir_1863": "muir_pair_1862_1863",
+    "muir_1862": "muir_pair_1862_1863",
+    "muir_0222": "muir_pair_0222_0223",
+    "muir_0223": "muir_pair_0222_0223",
+    "muir_0232": "muir_pair_0232_0233",
+    "muir_0233": "muir_pair_0232_0233",
+    "muir_0134": "muir_pair_0134_0135",
+    "muir_0135": "muir_pair_0134_0135",
+    "muir_0195": "muir_pair_0194_0195",
+    "muir_0194": "muir_pair_0194_0195",
+    "muir_0169": "muir_pair_0168_0169",
+    "muir_0168": "muir_pair_0168_0169",
+    "muir_1885": "muir_pair_1884_1885",
+    "muir_1884": "muir_pair_1884_1885",
+    "muir_1018": "muir_pair_1018_1019",
+    "muir_1019": "muir_pair_1018_1019",
+    "muir_1085": "muir_pair_1084_1085",
+    "muir_1084": "muir_pair_1084_1085",
+    "muir_1367": "muir_pair_1366_1367",
+    "muir_1366": "muir_pair_1366_1367",
+    "muir_1262": "muir_pair_1262_1263",
+    "muir_1263": "muir_pair_1262_1263",
+    "muir_1104": "muir_pair_1104_1105",
+    "muir_1105": "muir_pair_1104_1105",
+    "muir_1101": "muir_pair_1100_1101",
+    "muir_1100": "muir_pair_1100_1101",
+    "muir_1090": "muir_pair_1090_1091",
+    "muir_1091": "muir_pair_1090_1091",
+    "muir_1307": "muir_pair_1306_1307",
+    "muir_1306": "muir_pair_1306_1307",
+    "muir_1080": "muir_pair_1080_1081",
+    "muir_1081": "muir_pair_1080_1081",
+    "muir_1264": "muir_pair_1264_1265",
+    "muir_1265": "muir_pair_1264_1265",
+    "muir_1489": "muir_pair_1488_1489",
+    "muir_1488": "muir_pair_1488_1489",
+    "muir_1482": "muir_pair_1482_1483",
+    "muir_1483": "muir_pair_1482_1483",
+    "muir_1505": "muir_pair_1504_1505",
+    "muir_1504": "muir_pair_1504_1505",
+    "muir_2021": "muir_pair_2020_2021",
+    "muir_2020": "muir_pair_2020_2021",
+    "muir_2041": "muir_pair_2040_2041",
+    "muir_2040": "muir_pair_2040_2041",
+    "muir_1455": "muir_pair_1454_1455",
+    "muir_1454": "muir_pair_1454_1455",
+    "muir_1397": "muir_pair_1396_1397",
+    "muir_1396": "muir_pair_1396_1397",
+    "muir_1467": "muir_pair_1466_1467",
+    "muir_1466": "muir_pair_1466_1467",
+    "muir_1443": "muir_pair_1442_1443",
+    "muir_1442": "muir_pair_1442_1443",
+    "muir_2057": "muir_pair_2056_2057",
+    "muir_2056": "muir_pair_2056_2057",
+    "muir_0073": "muir_pair_0072_0073",
+    "muir_0072": "muir_pair_0072_0073",
+    "muir_0015": "muir_pair_0014_0015",
+    "muir_0014": "muir_pair_0014_0015",
+    "muir_0089": "muir_pair_0088_0089",
+    "muir_0088": "muir_pair_0088_0089",
+    "muir_0011": "muir_pair_0010_0011",
+    "muir_0010": "muir_pair_0010_0011",
+    "muir_0048": "muir_pair_0048_0049",
+    "muir_0049": "muir_pair_0048_0049",
+    "muir_0080": "muir_pair_0080_0081",
+    "muir_0081": "muir_pair_0080_0081",
+    "muir_0000": "muir_pair_0000_0001",
+    "muir_0001": "muir_pair_0000_0001",
+    "muir_0021": "muir_pair_0020_0021",
+    "muir_0020": "muir_pair_0020_0021",
+    "muir_0092": "muir_pair_0092_0093",
+    "muir_0093": "muir_pair_0092_0093",
+    "muir_0026": "muir_pair_0026_0027",
+    "muir_0027": "muir_pair_0026_0027",
+    "muir_1537": "muir_pair_1536_1537",
+    "muir_1536": "muir_pair_1536_1537",
+    "muir_0462": "muir_pair_0462_0463",
+    "muir_0463": "muir_pair_0462_0463",
+    "muir_1831": "muir_pair_1830_1831",
+    "muir_1830": "muir_pair_1830_1831",
+    "muir_1716": "muir_pair_1716_1717",
+    "muir_1717": "muir_pair_1716_1717",
+    "muir_1737": "muir_pair_1736_1737",
+    "muir_1736": "muir_pair_1736_1737",
+    "muir_1770": "muir_pair_1770_1771",
+    "muir_1771": "muir_pair_1770_1771",
+    "muir_0452": "muir_pair_0452_0453",
+    "muir_0453": "muir_pair_0452_0453",
+    "muir_1854": "muir_pair_1854_1855",
+    "muir_1855": "muir_pair_1854_1855",
+    "muir_0477": "muir_pair_0476_0477",
+    "muir_0476": "muir_pair_0476_0477",
+    "muir_1869": "muir_pair_1868_1869",
+    "muir_1868": "muir_pair_1868_1869",
+    "muir_0527": "muir_pair_0526_0527",
+    "muir_0526": "muir_pair_0526_0527",
+    "muir_0552": "muir_pair_0552_0553",
+    "muir_0553": "muir_pair_0552_0553",
+    "muir_0555": "muir_pair_0554_0555",
+    "muir_0554": "muir_pair_0554_0555",
+    "muir_1904": "muir_pair_1904_1905",
+    "muir_1905": "muir_pair_1904_1905",
+    "muir_0572": "muir_pair_0572_0573",
+    "muir_0573": "muir_pair_0572_0573",
+    "muir_0551": "muir_pair_0550_0551",
+    "muir_0550": "muir_pair_0550_0551",
+    "muir_1903": "muir_pair_1902_1903",
+    "muir_1902": "muir_pair_1902_1903",
+    "muir_0524": "muir_pair_0524_0525",
+    "muir_0525": "muir_pair_0524_0525",
+    "muir_0537": "muir_pair_0536_0537",
+    "muir_0536": "muir_pair_0536_0537",
+    "muir_0531": "muir_pair_0530_0531",
+    "muir_0530": "muir_pair_0530_0531",
+    "muir_0619": "muir_pair_0618_0619",
+    "muir_0618": "muir_pair_0618_0619",
+    "muir_0634": "muir_pair_0634_0635",
+    "muir_0635": "muir_pair_0634_0635",
+    "muir_0576": "muir_pair_0576_0577",
+    "muir_0577": "muir_pair_0576_0577",
+    "muir_0655": "muir_pair_0654_0655",
+    "muir_0654": "muir_pair_0654_0655",
+    "muir_0745": "muir_pair_0744_0745",
+    "muir_0744": "muir_pair_0744_0745",
+    "muir_0600": "muir_pair_0600_0601",
+    "muir_0601": "muir_pair_0600_0601",
+    "muir_0594": "muir_pair_0594_0595",
+    "muir_0595": "muir_pair_0594_0595",
+    "muir_0589": "muir_pair_0588_0589",
+    "muir_0588": "muir_pair_0588_0589",
+    "muir_0729": "muir_pair_0728_0729",
+    "muir_0728": "muir_pair_0728_0729",
+    "muir_0746": "muir_pair_0746_0747",
+    "muir_0747": "muir_pair_0746_0747",
+    "muir_0410": "muir_pair_0410_0411",
+    "muir_0411": "muir_pair_0410_0411",
+    "muir_0413": "muir_pair_0412_0413",
+    "muir_0412": "muir_pair_0412_0413",
+    "muir_0367": "muir_pair_0366_0367",
+    "muir_0366": "muir_pair_0366_0367",
+    "muir_0358": "muir_pair_0358_0359",
+    "muir_0359": "muir_pair_0358_0359",
+    "muir_0418": "muir_pair_0418_0419",
+    "muir_0419": "muir_pair_0418_0419",
+    "muir_0432": "muir_pair_0432_0433",
+    "muir_0433": "muir_pair_0432_0433",
+    "muir_0422": "muir_pair_0422_0423",
+    "muir_0423": "muir_pair_0422_0423",
+    "muir_0383": "muir_pair_0382_0383",
+    "muir_0382": "muir_pair_0382_0383",
+    "muir_0399": "muir_pair_0398_0399",
+    "muir_0398": "muir_pair_0398_0399",
+    "muir_0414": "muir_pair_0414_0415",
+    "muir_0415": "muir_pair_0414_0415",
+    "muir_2522": "muir_pair_2522_2523",
+    "muir_2523": "muir_pair_2522_2523",
+    "muir_2518": "muir_pair_2518_2519",
+    "muir_2519": "muir_pair_2518_2519",
+    "muir_2410": "muir_pair_2410_2411",
+    "muir_2411": "muir_pair_2410_2411",
+    "muir_2574": "muir_pair_2574_2575",
+    "muir_2575": "muir_pair_2574_2575",
+    "muir_2367": "muir_pair_2366_2367",
+    "muir_2366": "muir_pair_2366_2367",
+    "muir_2558": "muir_pair_2558_2559",
+    "muir_2559": "muir_pair_2558_2559",
+    "muir_2332": "muir_pair_2332_2333",
+    "muir_2333": "muir_pair_2332_2333",
+    "muir_2535": "muir_pair_2534_2535",
+    "muir_2534": "muir_pair_2534_2535",
+    "muir_2584": "muir_pair_2584_2585",
+    "muir_2585": "muir_pair_2584_2585",
+    "muir_2488": "muir_pair_2488_2489",
+    "muir_2489": "muir_pair_2488_2489",
+    "muir_0954": "muir_pair_0954_0955",
+    "muir_0955": "muir_pair_0954_0955",
+    "muir_0984": "muir_pair_0984_0985",
+    "muir_0985": "muir_pair_0984_0985",
+    "muir_0306": "muir_pair_0306_0307",
+    "muir_0307": "muir_pair_0306_0307",
+    "muir_0957": "muir_pair_0956_0957",
+    "muir_0956": "muir_pair_0956_0957",
+    "muir_0951": "muir_pair_0950_0951",
+    "muir_0950": "muir_pair_0950_0951",
+    "muir_0288": "muir_pair_0288_0289",
+    "muir_0289": "muir_pair_0288_0289",
+    "muir_0305": "muir_pair_0304_0305",
+    "muir_0304": "muir_pair_0304_0305",
+    "muir_0340": "muir_pair_0340_0341",
+    "muir_0341": "muir_pair_0340_0341",
+    "muir_0953": "muir_pair_0952_0953",
+    "muir_0952": "muir_pair_0952_0953",
+    "muir_0326": "muir_pair_0326_0327",
+    "muir_0327": "muir_pair_0326_0327",
+    "muir_0902": "muir_pair_0902_0903",
+    "muir_0903": "muir_pair_0902_0903",
+    "muir_0962": "muir_pair_0962_0963",
+    "muir_0963": "muir_pair_0962_0963",
+    "muir_0925": "muir_pair_0924_0925",
+    "muir_0924": "muir_pair_0924_0925",
+    "muir_0290": "muir_pair_0290_0291",
+    "muir_0291": "muir_pair_0290_0291",
+    "muir_0906": "muir_pair_0906_0907",
+    "muir_0907": "muir_pair_0906_0907",
+    "muir_0939": "muir_pair_0938_0939",
+    "muir_0938": "muir_pair_0938_0939",
+    "muir_0989": "muir_pair_0988_0989",
+    "muir_0988": "muir_pair_0988_0989",
+    "muir_0942": "muir_pair_0942_0943",
+    "muir_0943": "muir_pair_0942_0943",
+    "muir_0932": "muir_pair_0932_0933",
+    "muir_0933": "muir_pair_0932_0933",
+    "muir_0342": "muir_pair_0342_0343",
+    "muir_0343": "muir_pair_0342_0343",
+    "muir_2200": "muir_pair_2200_2201",
+    "muir_2201": "muir_pair_2200_2201",
+    "muir_2269": "muir_pair_2268_2269",
+    "muir_2268": "muir_pair_2268_2269",
+    "muir_2134": "muir_pair_2134_2135",
+    "muir_2135": "muir_pair_2134_2135",
+    "muir_2288": "muir_pair_2288_2289",
+    "muir_2289": "muir_pair_2288_2289",
+    "muir_2283": "muir_pair_2282_2283",
+    "muir_2282": "muir_pair_2282_2283",
+    "muir_2295": "muir_pair_2294_2295",
+    "muir_2294": "muir_pair_2294_2295",
+    "muir_2213": "muir_pair_2212_2213",
+    "muir_2212": "muir_pair_2212_2213",
+    "muir_2138": "muir_pair_2138_2139",
+    "muir_2139": "muir_pair_2138_2139",
+    "muir_2137": "muir_pair_2136_2137",
+    "muir_2136": "muir_pair_2136_2137",
+    "muir_2263": "muir_pair_2262_2263",
+    "muir_2262": "muir_pair_2262_2263",
+    "muir_2161": "muir_pair_2160_2161",
+    "muir_2160": "muir_pair_2160_2161",
+    "muir_2270": "muir_pair_2270_2271",
+    "muir_2271": "muir_pair_2270_2271",
+    "muir_2165": "muir_pair_2164_2165",
+    "muir_2164": "muir_pair_2164_2165",
+    "muir_2178": "muir_pair_2178_2179",
+    "muir_2179": "muir_pair_2178_2179",
+    "muir_2177": "muir_pair_2176_2177",
+    "muir_2176": "muir_pair_2176_2177",
+    "muir_2287": "muir_pair_2286_2287",
+    "muir_2286": "muir_pair_2286_2287",
+    "muir_2131": "muir_pair_2130_2131",
+    "muir_2130": "muir_pair_2130_2131",
+    "muir_2114": "muir_pair_2114_2115",
+    "muir_2115": "muir_pair_2114_2115",
+    "muir_2307": "muir_pair_2306_2307",
+    "muir_2306": "muir_pair_2306_2307",
+    "muir_2122": "muir_pair_2122_2123",
+    "muir_2123": "muir_pair_2122_2123",
+    "muir_0846": "muir_pair_0846_0847",
+    "muir_0847": "muir_pair_0846_0847",
+    "muir_0894": "muir_pair_0894_0895",
+    "muir_0895": "muir_pair_0894_0895",
+    "muir_0842": "muir_pair_0842_0843",
+    "muir_0843": "muir_pair_0842_0843",
+    "muir_0883": "muir_pair_0882_0883",
+    "muir_0882": "muir_pair_0882_0883",
+    "muir_0876": "muir_pair_0876_0877",
+    "muir_0877": "muir_pair_0876_0877",
+    "muir_0825": "muir_pair_0824_0825",
+    "muir_0824": "muir_pair_0824_0825",
+    "muir_0872": "muir_pair_0872_0873",
+    "muir_0873": "muir_pair_0872_0873",
+    "muir_0850": "muir_pair_0850_0851",
+    "muir_0851": "muir_pair_0850_0851",
+    "muir_0866": "muir_pair_0866_0867",
+    "muir_0867": "muir_pair_0866_0867",
+    "muir_0840": "muir_pair_0840_0841",
+    "muir_0841": "muir_pair_0840_0841",
+    "muir_0897": "muir_pair_0896_0897",
+    "muir_0896": "muir_pair_0896_0897",
+    "muir_0891": "muir_pair_0890_0891",
+    "muir_0890": "muir_pair_0890_0891",
+    "muir_0849": "muir_pair_0848_0849",
+    "muir_0848": "muir_pair_0848_0849",
+    "muir_0879": "muir_pair_0878_0879",
+    "muir_0878": "muir_pair_0878_0879",
+    "muir_0885": "muir_pair_0884_0885",
+    "muir_0884": "muir_pair_0884_0885",
+    "muir_0852": "muir_pair_0852_0853",
+    "muir_0853": "muir_pair_0852_0853",
+    "muir_0857": "muir_pair_0856_0857",
+    "muir_0856": "muir_pair_0856_0857",
+    "muir_0833": "muir_pair_0832_0833",
+    "muir_0832": "muir_pair_0832_0833",
+    "muir_0858": "muir_pair_0858_0859",
+    "muir_0859": "muir_pair_0858_0859",
+    "muir_0838": "muir_pair_0838_0839",
+    "muir_0839": "muir_pair_0838_0839",
+    "muir_0119": "muir_pair_0118_0119",
+    "muir_0118": "muir_pair_0118_0119",
+    "muir_1772": "muir_pair_1772_1773",
+    "muir_1773": "muir_pair_1772_1773",
+    "muir_0212": "muir_pair_0212_0213",
+    "muir_0213": "muir_pair_0212_0213",
+    "muir_0114": "muir_pair_0114_0115",
+    "muir_0115": "muir_pair_0114_0115",
+    "muir_0245": "muir_pair_0244_0245",
+    "muir_0244": "muir_pair_0244_0245",
+    "muir_0164": "muir_pair_0164_0165",
+    "muir_0165": "muir_pair_0164_0165",
+    "muir_0238": "muir_pair_0238_0239",
+    "muir_0239": "muir_pair_0238_0239",
+    "muir_0214": "muir_pair_0214_0215",
+    "muir_0215": "muir_pair_0214_0215",
+    "muir_0112": "muir_pair_0112_0113",
+    "muir_0113": "muir_pair_0112_0113",
+    "muir_0227": "muir_pair_0226_0227",
+    "muir_0226": "muir_pair_0226_0227",
+    "muir_0104": "muir_pair_0104_0105",
+    "muir_0105": "muir_pair_0104_0105",
+    "muir_1788": "muir_pair_1788_1789",
+    "muir_1789": "muir_pair_1788_1789",
+    "muir_0267": "muir_pair_0266_0267",
+    "muir_0266": "muir_pair_0266_0267",
+    "muir_0277": "muir_pair_0276_0277",
+    "muir_0276": "muir_pair_0276_0277",
+    "muir_0249": "muir_pair_0248_0249",
+    "muir_0248": "muir_pair_0248_0249",
+    "muir_0208": "muir_pair_0208_0209",
+    "muir_0209": "muir_pair_0208_0209",
+    "muir_1857": "muir_pair_1856_1857",
+    "muir_1856": "muir_pair_1856_1857",
+    "muir_0196": "muir_pair_0196_0197",
+    "muir_0197": "muir_pair_0196_0197",
+    "muir_0102": "muir_pair_0102_0103",
+    "muir_0103": "muir_pair_0102_0103",
+    "muir_0146": "muir_pair_0146_0147",
+    "muir_0147": "muir_pair_0146_0147",
+    "muir_1111": "muir_pair_1110_1111",
+    "muir_1110": "muir_pair_1110_1111",
+    "muir_1145": "muir_pair_1144_1145",
+    "muir_1144": "muir_pair_1144_1145",
+    "muir_1137": "muir_pair_1136_1137",
+    "muir_1136": "muir_pair_1136_1137",
+    "muir_1092": "muir_pair_1092_1093",
+    "muir_1093": "muir_pair_1092_1093",
+    "muir_1060": "muir_pair_1060_1061",
+    "muir_1061": "muir_pair_1060_1061",
+    "muir_1221": "muir_pair_1220_1221",
+    "muir_1220": "muir_pair_1220_1221",
+    "muir_1002": "muir_pair_1002_1003",
+    "muir_1003": "muir_pair_1002_1003",
+    "muir_1089": "muir_pair_1088_1089",
+    "muir_1088": "muir_pair_1088_1089",
+    "muir_1044": "muir_pair_1044_1045",
+    "muir_1045": "muir_pair_1044_1045",
+    "muir_1212": "muir_pair_1212_1213",
+    "muir_1213": "muir_pair_1212_1213",
+    "muir_1248": "muir_pair_1248_1249",
+    "muir_1249": "muir_pair_1248_1249",
+    "muir_1355": "muir_pair_1354_1355",
+    "muir_1354": "muir_pair_1354_1355",
+    "muir_1006": "muir_pair_1006_1007",
+    "muir_1007": "muir_pair_1006_1007",
+    "muir_1268": "muir_pair_1268_1269",
+    "muir_1269": "muir_pair_1268_1269",
+    "muir_1180": "muir_pair_1180_1181",
+    "muir_1181": "muir_pair_1180_1181",
+    "muir_1073": "muir_pair_1072_1073",
+    "muir_1072": "muir_pair_1072_1073",
+    "muir_1286": "muir_pair_1286_1287",
+    "muir_1287": "muir_pair_1286_1287",
+    "muir_1156": "muir_pair_1156_1157",
+    "muir_1157": "muir_pair_1156_1157",
+    "muir_1154": "muir_pair_1154_1155",
+    "muir_1155": "muir_pair_1154_1155",
+    "muir_1034": "muir_pair_1034_1035",
+    "muir_1035": "muir_pair_1034_1035",
+    "muir_0807": "muir_pair_0806_0807",
+    "muir_0806": "muir_pair_0806_0807",
+    "muir_1491": "muir_pair_1490_1491",
+    "muir_1490": "muir_pair_1490_1491",
+    "muir_1502": "muir_pair_1502_1503",
+    "muir_1503": "muir_pair_1502_1503",
+    "muir_2042": "muir_pair_2042_2043",
+    "muir_2043": "muir_pair_2042_2043",
+    "muir_1987": "muir_pair_1986_1987",
+    "muir_1986": "muir_pair_1986_1987",
+    "muir_0816": "muir_pair_0816_0817",
+    "muir_0817": "muir_pair_0816_0817",
+    "muir_0762": "muir_pair_0762_0763",
+    "muir_0763": "muir_pair_0762_0763",
+    "muir_2048": "muir_pair_2048_2049",
+    "muir_2049": "muir_pair_2048_2049",
+    "muir_2034": "muir_pair_2034_2035",
+    "muir_2035": "muir_pair_2034_2035",
+    "muir_1400": "muir_pair_1400_1401",
+    "muir_1401": "muir_pair_1400_1401",
+    "muir_0792": "muir_pair_0792_0793",
+    "muir_0793": "muir_pair_0792_0793",
+    "muir_2065": "muir_pair_2064_2065",
+    "muir_2064": "muir_pair_2064_2065",
+    "muir_1477": "muir_pair_1476_1477",
+    "muir_1476": "muir_pair_1476_1477",
+    "muir_1421": "muir_pair_1420_1421",
+    "muir_1420": "muir_pair_1420_1421",
+    "muir_2030": "muir_pair_2030_2031",
+    "muir_2031": "muir_pair_2030_2031",
+    "muir_1522": "muir_pair_1522_1523",
+    "muir_1523": "muir_pair_1522_1523",
+    "muir_1419": "muir_pair_1418_1419",
+    "muir_1418": "muir_pair_1418_1419",
+    "muir_1423": "muir_pair_1422_1423",
+    "muir_1422": "muir_pair_1422_1423",
+    "muir_1970": "muir_pair_1970_1971",
+    "muir_1971": "muir_pair_1970_1971",
+    "muir_1414": "muir_pair_1414_1415",
+    "muir_1415": "muir_pair_1414_1415",
+    "muir_0047": "muir_pair_0046_0047",
+    "muir_0046": "muir_pair_0046_0047",
+    "muir_0019": "muir_pair_0018_0019",
+    "muir_0018": "muir_pair_0018_0019",
+    "muir_0036": "muir_pair_0036_0037",
+    "muir_0037": "muir_pair_0036_0037",
+    "muir_0061": "muir_pair_0060_0061",
+    "muir_0060": "muir_pair_0060_0061",
+    "muir_0051": "muir_pair_0050_0051",
+    "muir_0050": "muir_pair_0050_0051",
+    "muir_0062": "muir_pair_0062_0063",
+    "muir_0063": "muir_pair_0062_0063",
+    "muir_0079": "muir_pair_0078_0079",
+    "muir_0078": "muir_pair_0078_0079",
+    "muir_0012": "muir_pair_0012_0013",
+    "muir_0013": "muir_pair_0012_0013",
+    "muir_0083": "muir_pair_0082_0083",
+    "muir_0082": "muir_pair_0082_0083",
+    "muir_0059": "muir_pair_0058_0059",
+    "muir_0058": "muir_pair_0058_0059",
+    "muir_0055": "muir_pair_0054_0055",
+    "muir_0054": "muir_pair_0054_0055",
+    "muir_0077": "muir_pair_0076_0077",
+    "muir_0076": "muir_pair_0076_0077",
+    "muir_0071": "muir_pair_0070_0071",
+    "muir_0070": "muir_pair_0070_0071",
+    "muir_0034": "muir_pair_0034_0035",
+    "muir_0035": "muir_pair_0034_0035",
+    "muir_0023": "muir_pair_0022_0023",
+    "muir_0022": "muir_pair_0022_0023",
+    "muir_0086": "muir_pair_0086_0087",
+    "muir_0087": "muir_pair_0086_0087",
+    "muir_0044": "muir_pair_0044_0045",
+    "muir_0045": "muir_pair_0044_0045",
+    "muir_0085": "muir_pair_0084_0085",
+    "muir_0084": "muir_pair_0084_0085",
+    "muir_0042": "muir_pair_0042_0043",
+    "muir_0043": "muir_pair_0042_0043",
+    "muir_0007": "muir_pair_0006_0007",
+    "muir_0006": "muir_pair_0006_0007",
+    "muir_1586": "muir_pair_1586_1587",
+    "muir_1587": "muir_pair_1586_1587",
+    "muir_0490": "muir_pair_0490_0491",
+    "muir_0491": "muir_pair_0490_0491",
+    "muir_1924": "muir_pair_1924_1925",
+    "muir_1925": "muir_pair_1924_1925",
+    "muir_1860": "muir_pair_1860_1861",
+    "muir_1861": "muir_pair_1860_1861",
+    "muir_1652": "muir_pair_1652_1653",
+    "muir_1653": "muir_pair_1652_1653",
+    "muir_1639": "muir_pair_1638_1639",
+    "muir_1638": "muir_pair_1638_1639",
+    "muir_1729": "muir_pair_1728_1729",
+    "muir_1728": "muir_pair_1728_1729",
+    "muir_1569": "muir_pair_1568_1569",
+    "muir_1568": "muir_pair_1568_1569",
+    "muir_1955": "muir_pair_1954_1955",
+    "muir_1954": "muir_pair_1954_1955",
+    "muir_1693": "muir_pair_1692_1693",
+    "muir_1692": "muir_pair_1692_1693",
+    "muir_1571": "muir_pair_1570_1571",
+    "muir_1570": "muir_pair_1570_1571",
+    "muir_1584": "muir_pair_1584_1585",
+    "muir_1585": "muir_pair_1584_1585",
+    "muir_1866": "muir_pair_1866_1867",
+    "muir_1867": "muir_pair_1866_1867",
+    "muir_1881": "muir_pair_1880_1881",
+    "muir_1880": "muir_pair_1880_1881",
+    "muir_1583": "muir_pair_1582_1583",
+    "muir_1582": "muir_pair_1582_1583",
+    "muir_0521": "muir_pair_0520_0521",
+    "muir_0520": "muir_pair_0520_0521",
+    "muir_1930": "muir_pair_1930_1931",
+    "muir_1931": "muir_pair_1930_1931",
+    "muir_0471": "muir_pair_0470_0471",
+    "muir_0470": "muir_pair_0470_0471",
+    "muir_1820": "muir_pair_1820_1821",
+    "muir_1821": "muir_pair_1820_1821",
+    "muir_1685": "muir_pair_1684_1685",
+    "muir_1684": "muir_pair_1684_1685",
+    "muir_0541": "muir_pair_0540_0541",
+    "muir_0540": "muir_pair_0540_0541",
+    "muir_0563": "muir_pair_0562_0563",
+    "muir_0562": "muir_pair_0562_0563",
+    "muir_0534": "muir_pair_0534_0535",
+    "muir_0535": "muir_pair_0534_0535",
+    "muir_0542": "muir_pair_0542_0543",
+    "muir_0543": "muir_pair_0542_0543",
+    "muir_1908": "muir_pair_1908_1909",
+    "muir_1909": "muir_pair_1908_1909",
+    "muir_0565": "muir_pair_0564_0565",
+    "muir_0564": "muir_pair_0564_0565",
+    "muir_0533": "muir_pair_0532_0533",
+    "muir_0532": "muir_pair_0532_0533",
+    "muir_0570": "muir_pair_0570_0571",
+    "muir_0571": "muir_pair_0570_0571",
+    "muir_0538": "muir_pair_0538_0539",
+    "muir_0539": "muir_pair_0538_0539",
+    "muir_1899": "muir_pair_1898_1899",
+    "muir_1898": "muir_pair_1898_1899",
+    "muir_0560": "muir_pair_0560_0561",
+    "muir_0561": "muir_pair_0560_0561",
+    "muir_0568": "muir_pair_0568_0569",
+    "muir_0569": "muir_pair_0568_0569",
+    "muir_0549": "muir_pair_0548_0549",
+    "muir_0548": "muir_pair_0548_0549",
+    "muir_0529": "muir_pair_0528_0529",
+    "muir_0528": "muir_pair_0528_0529",
+    "muir_0544": "muir_pair_0544_0545",
+    "muir_0545": "muir_pair_0544_0545",
+    "muir_0566": "muir_pair_0566_0567",
+    "muir_0567": "muir_pair_0566_0567",
+    "muir_1906": "muir_pair_1906_1907",
+    "muir_1907": "muir_pair_1906_1907",
+    "muir_0575": "muir_pair_0574_0575",
+    "muir_0574": "muir_pair_0574_0575",
+    "muir_0546": "muir_pair_0546_0547",
+    "muir_0547": "muir_pair_0546_0547",
+    "muir_1901": "muir_pair_1900_1901",
+    "muir_1900": "muir_pair_1900_1901",
+    "muir_0710": "muir_pair_0710_0711",
+    "muir_0711": "muir_pair_0710_0711",
+    "muir_0630": "muir_pair_0630_0631",
+    "muir_0631": "muir_pair_0630_0631",
+    "muir_0682": "muir_pair_0682_0683",
+    "muir_0683": "muir_pair_0682_0683",
+    "muir_0582": "muir_pair_0582_0583",
+    "muir_0583": "muir_pair_0582_0583",
+    "muir_0652": "muir_pair_0652_0653",
+    "muir_0653": "muir_pair_0652_0653",
+    "muir_0578": "muir_pair_0578_0579",
+    "muir_0579": "muir_pair_0578_0579",
+    "muir_0725": "muir_pair_0724_0725",
+    "muir_0724": "muir_pair_0724_0725",
+    "muir_0737": "muir_pair_0736_0737",
+    "muir_0736": "muir_pair_0736_0737",
+    "muir_0610": "muir_pair_0610_0611",
+    "muir_0611": "muir_pair_0610_0611",
+    "muir_0714": "muir_pair_0714_0715",
+    "muir_0715": "muir_pair_0714_0715",
+    "muir_0629": "muir_pair_0628_0629",
+    "muir_0628": "muir_pair_0628_0629",
+    "muir_0702": "muir_pair_0702_0703",
+    "muir_0703": "muir_pair_0702_0703",
+    "muir_0663": "muir_pair_0662_0663",
+    "muir_0662": "muir_pair_0662_0663",
+    "muir_0592": "muir_pair_0592_0593",
+    "muir_0593": "muir_pair_0592_0593",
+    "muir_0742": "muir_pair_0742_0743",
+    "muir_0743": "muir_pair_0742_0743",
+    "muir_0680": "muir_pair_0680_0681",
+    "muir_0681": "muir_pair_0680_0681",
+    "muir_0648": "muir_pair_0648_0649",
+    "muir_0649": "muir_pair_0648_0649",
+    "muir_0671": "muir_pair_0670_0671",
+    "muir_0670": "muir_pair_0670_0671",
+    "muir_0637": "muir_pair_0636_0637",
+    "muir_0636": "muir_pair_0636_0637",
+    "muir_0712": "muir_pair_0712_0713",
+    "muir_0713": "muir_pair_0712_0713",
+    "muir_0392": "muir_pair_0392_0393",
+    "muir_0393": "muir_pair_0392_0393",
+    "muir_0356": "muir_pair_0356_0357",
+    "muir_0357": "muir_pair_0356_0357",
+    "muir_0390": "muir_pair_0390_0391",
+    "muir_0391": "muir_pair_0390_0391",
+    "muir_0424": "muir_pair_0424_0425",
+    "muir_0425": "muir_pair_0424_0425",
+    "muir_0380": "muir_pair_0380_0381",
+    "muir_0381": "muir_pair_0380_0381",
+    "muir_0370": "muir_pair_0370_0371",
+    "muir_0371": "muir_pair_0370_0371",
+    "muir_0372": "muir_pair_0372_0373",
+    "muir_0373": "muir_pair_0372_0373",
+    "muir_0397": "muir_pair_0396_0397",
+    "muir_0396": "muir_pair_0396_0397",
+    "muir_0395": "muir_pair_0394_0395",
+    "muir_0394": "muir_pair_0394_0395",
+    "muir_0406": "muir_pair_0406_0407",
+    "muir_0407": "muir_pair_0406_0407",
+    "muir_0374": "muir_pair_0374_0375",
+    "muir_0375": "muir_pair_0374_0375",
+    "muir_0416": "muir_pair_0416_0417",
+    "muir_0417": "muir_pair_0416_0417",
+    "muir_0429": "muir_pair_0428_0429",
+    "muir_0428": "muir_pair_0428_0429",
+    "muir_0368": "muir_pair_0368_0369",
+    "muir_0369": "muir_pair_0368_0369",
+    "muir_0408": "muir_pair_0408_0409",
+    "muir_0409": "muir_pair_0408_0409",
+    "muir_0426": "muir_pair_0426_0427",
+    "muir_0427": "muir_pair_0426_0427",
+    "muir_0363": "muir_pair_0362_0363",
+    "muir_0362": "muir_pair_0362_0363",
+    "muir_0403": "muir_pair_0402_0403",
+    "muir_0402": "muir_pair_0402_0403",
+    "muir_0388": "muir_pair_0388_0389",
+    "muir_0389": "muir_pair_0388_0389",
+    "muir_0379": "muir_pair_0378_0379",
+    "muir_0378": "muir_pair_0378_0379",
+    "muir_2441": "muir_pair_2440_2441",
+    "muir_2440": "muir_pair_2440_2441",
+    "muir_2418": "muir_pair_2418_2419",
+    "muir_2419": "muir_pair_2418_2419",
+    "muir_2362": "muir_pair_2362_2363",
+    "muir_2363": "muir_pair_2362_2363",
+    "muir_2562": "muir_pair_2562_2563",
+    "muir_2563": "muir_pair_2562_2563",
+    "muir_2422": "muir_pair_2422_2423",
+    "muir_2423": "muir_pair_2422_2423",
+    "muir_2374": "muir_pair_2374_2375",
+    "muir_2375": "muir_pair_2374_2375",
+    "muir_2577": "muir_pair_2576_2577",
+    "muir_2576": "muir_pair_2576_2577",
+    "muir_2322": "muir_pair_2322_2323",
+    "muir_2323": "muir_pair_2322_2323",
+    "muir_2474": "muir_pair_2474_2475",
+    "muir_2475": "muir_pair_2474_2475",
+    "muir_2501": "muir_pair_2500_2501",
+    "muir_2500": "muir_pair_2500_2501",
+    "muir_2359": "muir_pair_2358_2359",
+    "muir_2358": "muir_pair_2358_2359",
+    "muir_2347": "muir_pair_2346_2347",
+    "muir_2346": "muir_pair_2346_2347",
+    "muir_2354": "muir_pair_2354_2355",
+    "muir_2355": "muir_pair_2354_2355",
+    "muir_2434": "muir_pair_2434_2435",
+    "muir_2435": "muir_pair_2434_2435",
+    "muir_2476": "muir_pair_2476_2477",
+    "muir_2477": "muir_pair_2476_2477",
+    "muir_2372": "muir_pair_2372_2373",
+    "muir_2373": "muir_pair_2372_2373",
+    "muir_2313": "muir_pair_2312_2313",
+    "muir_2312": "muir_pair_2312_2313",
+    "muir_2311": "muir_pair_2310_2311",
+    "muir_2310": "muir_pair_2310_2311",
+    "muir_2525": "muir_pair_2524_2525",
+    "muir_2524": "muir_pair_2524_2525",
+    "muir_2416": "muir_pair_2416_2417",
+    "muir_2417": "muir_pair_2416_2417"
+  },
+  "muir720_meta": {
+    "total_samples": 720,
+    "per_task": {
+      "Action Understanding": 60,
+      "Attribute Similarity": 60,
+      "Cartoon Understanding": 60,
+      "Counting": 60,
+      "Diagram Understanding": 60,
+      "Difference Spotting": 60,
+      "Geographic Understanding": 60,
+      "Image-Text Matching": 60,
+      "Ordering": 60,
+      "Scene Understanding": 60,
+      "Visual Grounding": 60,
+      "Visual Retrieval": 60
+    },
+    "by_topology": {
+      "contiguous_gallery": 362,
+      "inline_interleaved": 358
+    }
+  },
+  "muir240_meta": {
+    "total_samples": 240,
+    "per_task": {
+      "Action Understanding": 20,
+      "Attribute Similarity": 20,
+      "Cartoon Understanding": 20,
+      "Counting": 20,
+      "Diagram Understanding": 20,
+      "Difference Spotting": 20,
+      "Geographic Understanding": 20,
+      "Image-Text Matching": 20,
+      "Ordering": 20,
+      "Scene Understanding": 20,
+      "Visual Grounding": 20,
+      "Visual Retrieval": 20
+    },
+    "by_topology": {
+      "contiguous_gallery": 116,
+      "inline_interleaved": 124
+    }
+  },
+  "s1_targets": {
+    "eval_arith_n2_000": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_001": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_002": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_003": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_004": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_005": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_006": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_007": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_008": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n2_009": {
+      "task_type": "arith_chain",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_000": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_001": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_002": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_003": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_004": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_005": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_006": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_007": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_008": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n4_009": {
+      "task_type": "arith_chain",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_000": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_001": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_002": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_003": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_004": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_005": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_006": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_007": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_008": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n6_009": {
+      "task_type": "arith_chain",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_000": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_001": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_002": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_003": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_004": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_005": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_006": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_007": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_008": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n8_009": {
+      "task_type": "arith_chain",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_000": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_001": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_002": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_003": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_004": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_005": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_006": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_007": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_008": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_arith_n10_009": {
+      "task_type": "arith_chain",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": null
+    },
+    "eval_swap_n2_000": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n2_001": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n2_002": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n2_003": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n2_004": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n2_005": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n2_006": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n2_007": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n2_008": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n2_009": {
+      "task_type": "attr_swap",
+      "n_images": 2,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n4_000": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n4_001": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n4_002": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n4_003": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n4_004": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n4_005": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n4_006": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n4_007": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 2,
+      "diff_pair": null
+    },
+    "eval_swap_n4_008": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n4_009": {
+      "task_type": "attr_swap",
+      "n_images": 4,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n6_000": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_swap_n6_001": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 2,
+      "diff_pair": null
+    },
+    "eval_swap_n6_002": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n6_003": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_swap_n6_004": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 2,
+      "diff_pair": null
+    },
+    "eval_swap_n6_005": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_swap_n6_006": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_swap_n6_007": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n6_008": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_swap_n6_009": {
+      "task_type": "attr_swap",
+      "n_images": 6,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_swap_n8_000": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n8_001": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_swap_n8_002": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_swap_n8_003": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 7,
+      "diff_pair": null
+    },
+    "eval_swap_n8_004": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n8_005": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n8_006": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n8_007": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_swap_n8_008": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 7,
+      "diff_pair": null
+    },
+    "eval_swap_n8_009": {
+      "task_type": "attr_swap",
+      "n_images": 8,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n10_000": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n10_001": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_swap_n10_002": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n10_003": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 2,
+      "diff_pair": null
+    },
+    "eval_swap_n10_004": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 0,
+      "diff_pair": null
+    },
+    "eval_swap_n10_005": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 9,
+      "diff_pair": null
+    },
+    "eval_swap_n10_006": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n10_007": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_swap_n10_008": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_swap_n10_009": {
+      "task_type": "attr_swap",
+      "n_images": 10,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_kv_n4_000": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n4_001": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n4_002": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 2,
+      "diff_pair": null
+    },
+    "eval_kv_n4_003": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n4_004": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n4_005": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n4_006": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n4_007": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n4_008": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n4_009": {
+      "task_type": "key_value_lookup",
+      "n_images": 4,
+      "target_slot": 2,
+      "diff_pair": null
+    },
+    "eval_kv_n6_000": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n6_001": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n6_002": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_kv_n6_003": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_kv_n6_004": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_kv_n6_005": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n6_006": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_kv_n6_007": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_kv_n6_008": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_kv_n6_009": {
+      "task_type": "key_value_lookup",
+      "n_images": 6,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_kv_n8_000": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_kv_n8_001": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_kv_n8_002": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n8_003": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 6,
+      "diff_pair": null
+    },
+    "eval_kv_n8_004": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 2,
+      "diff_pair": null
+    },
+    "eval_kv_n8_005": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 6,
+      "diff_pair": null
+    },
+    "eval_kv_n8_006": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n8_007": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 7,
+      "diff_pair": null
+    },
+    "eval_kv_n8_008": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 4,
+      "diff_pair": null
+    },
+    "eval_kv_n8_009": {
+      "task_type": "key_value_lookup",
+      "n_images": 8,
+      "target_slot": 7,
+      "diff_pair": null
+    },
+    "eval_kv_n10_000": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 9,
+      "diff_pair": null
+    },
+    "eval_kv_n10_001": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 6,
+      "diff_pair": null
+    },
+    "eval_kv_n10_002": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 5,
+      "diff_pair": null
+    },
+    "eval_kv_n10_003": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 3,
+      "diff_pair": null
+    },
+    "eval_kv_n10_004": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 7,
+      "diff_pair": null
+    },
+    "eval_kv_n10_005": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 7,
+      "diff_pair": null
+    },
+    "eval_kv_n10_006": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n10_007": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 7,
+      "diff_pair": null
+    },
+    "eval_kv_n10_008": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 1,
+      "diff_pair": null
+    },
+    "eval_kv_n10_009": {
+      "task_type": "key_value_lookup",
+      "n_images": 10,
+      "target_slot": 8,
+      "diff_pair": null
+    },
+    "eval_diff_n2_000": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        0
+      ]
+    },
+    "eval_diff_n2_001": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        0
+      ]
+    },
+    "eval_diff_n2_002": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        0
+      ]
+    },
+    "eval_diff_n2_003": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        0
+      ]
+    },
+    "eval_diff_n2_004": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        0
+      ]
+    },
+    "eval_diff_n2_005": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        1
+      ]
+    },
+    "eval_diff_n2_006": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        1
+      ]
+    },
+    "eval_diff_n2_007": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        0
+      ]
+    },
+    "eval_diff_n2_008": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        1
+      ]
+    },
+    "eval_diff_n2_009": {
+      "task_type": "visual_diff",
+      "n_images": 2,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        0
+      ]
+    },
+    "eval_diff_n4_000": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        3,
+        2
+      ]
+    },
+    "eval_diff_n4_001": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        0
+      ]
+    },
+    "eval_diff_n4_002": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        1
+      ]
+    },
+    "eval_diff_n4_003": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        2
+      ]
+    },
+    "eval_diff_n4_004": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        3,
+        0
+      ]
+    },
+    "eval_diff_n4_005": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        3
+      ]
+    },
+    "eval_diff_n4_006": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        3
+      ]
+    },
+    "eval_diff_n4_007": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        0
+      ]
+    },
+    "eval_diff_n4_008": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        3,
+        1
+      ]
+    },
+    "eval_diff_n4_009": {
+      "task_type": "visual_diff",
+      "n_images": 4,
+      "target_slot": null,
+      "diff_pair": [
+        3,
+        1
+      ]
+    },
+    "eval_diff_n6_000": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        5
+      ]
+    },
+    "eval_diff_n6_001": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        4
+      ]
+    },
+    "eval_diff_n6_002": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        5
+      ]
+    },
+    "eval_diff_n6_003": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        3,
+        2
+      ]
+    },
+    "eval_diff_n6_004": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        1
+      ]
+    },
+    "eval_diff_n6_005": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        4
+      ]
+    },
+    "eval_diff_n6_006": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        3
+      ]
+    },
+    "eval_diff_n6_007": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        3,
+        0
+      ]
+    },
+    "eval_diff_n6_008": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        3
+      ]
+    },
+    "eval_diff_n6_009": {
+      "task_type": "visual_diff",
+      "n_images": 6,
+      "target_slot": null,
+      "diff_pair": [
+        4,
+        1
+      ]
+    },
+    "eval_diff_n8_000": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        2
+      ]
+    },
+    "eval_diff_n8_001": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        6
+      ]
+    },
+    "eval_diff_n8_002": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        4,
+        5
+      ]
+    },
+    "eval_diff_n8_003": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        5,
+        0
+      ]
+    },
+    "eval_diff_n8_004": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        5,
+        4
+      ]
+    },
+    "eval_diff_n8_005": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        7
+      ]
+    },
+    "eval_diff_n8_006": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        6
+      ]
+    },
+    "eval_diff_n8_007": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        5
+      ]
+    },
+    "eval_diff_n8_008": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        1
+      ]
+    },
+    "eval_diff_n8_009": {
+      "task_type": "visual_diff",
+      "n_images": 8,
+      "target_slot": null,
+      "diff_pair": [
+        6,
+        7
+      ]
+    },
+    "eval_diff_n10_000": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        8,
+        1
+      ]
+    },
+    "eval_diff_n10_001": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        6,
+        8
+      ]
+    },
+    "eval_diff_n10_002": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        7,
+        8
+      ]
+    },
+    "eval_diff_n10_003": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        2,
+        5
+      ]
+    },
+    "eval_diff_n10_004": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        6,
+        9
+      ]
+    },
+    "eval_diff_n10_005": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        1,
+        5
+      ]
+    },
+    "eval_diff_n10_006": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        6,
+        9
+      ]
+    },
+    "eval_diff_n10_007": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        0,
+        5
+      ]
+    },
+    "eval_diff_n10_008": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        6,
+        9
+      ]
+    },
+    "eval_diff_n10_009": {
+      "task_type": "visual_diff",
+      "n_images": 10,
+      "target_slot": null,
+      "diff_pair": [
+        5,
+        9
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "job_name": "oracle_qwen3b_direct_interleaved_idx",
+  "samples": 240,
+  "acc": 0.0292
+}

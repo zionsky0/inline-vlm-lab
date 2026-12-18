@@ -1,0 +1,5 @@
+{
+  "job_name": "muir240_direct_qwen3b_batched_none",
+  "samples": 240,
+  "acc": 0.325
+}

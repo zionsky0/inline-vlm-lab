@@ -1,0 +1,5 @@
+{
+  "job_name": "s1_qwen3b_posgap256_idx",
+  "samples": 190,
+  "acc": 0.3632
+}

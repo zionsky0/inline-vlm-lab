@@ -1,0 +1,5 @@
+{
+  "job_name": "s1_qwen3b_batched_prefix_none",
+  "samples": 190,
+  "acc": 0.2632
+}

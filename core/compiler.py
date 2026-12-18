@@ -133,6 +133,8 @@ def compile_turn(
         if config.layout == "batched_prefix":
             compiled = batched_block + text_block
         else:
+            if text_block and isinstance(text_block[-1], CompiledTextPart) and not text_block[-1].text.endswith("\n"):
+                text_block[-1] = CompiledTextPart(text=text_block[-1].text + "\n")
             compiled = text_block + batched_block
 
     return CompiledTurn(
