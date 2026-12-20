@@ -5,8 +5,8 @@
 When you paste images into most AI chat apps, the UI quietly strips them out of your sentence and dumps them into a gallery at the top of the prompt:
 
 ```text
-What apps usually send:  [IMG_1] [IMG_2]  What is [IMG_1] divided by [IMG_2]?
-What you actually meant: What is [IMG_1] divided by [IMG_2]?  (with each image right there)
+What apps usually send:  [IMG_1] [IMG_2]  "what is this divided by this?"
+What you actually meant: "what is [IMG_2] divided by [IMG_1]?"
 ```
 
 `inline-vlm-lab` is an interactive lab and open-source study built to test whether **physical inline placement** actually helps VLMs reason better—or if explicit `[IMG_1]` tags are enough.
