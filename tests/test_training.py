@@ -709,3 +709,33 @@ def test_tost_equivalence_subgroup_interaction_and_holm_multiplicity() -> None:
 
 
 
+
+
+def test_reviewer_audit_reproduces_study1_and_muirbench_accounting() -> None:
+    """Guards the January 2027 audit facts against silent regressions in committed logs or analysis code."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("audit_reviewer_checks", Path("scripts/audit_reviewer_checks.py"))
+    audit = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(audit)
+
+    s1 = audit.study1_checks()
+    acc = s1["accounting"]["base_interleaved_idx"]
+    assert acc["rows"] == 380
+    assert acc["rows_by_permutation_seed"] == {"None": 190, "101": 190}
+    assert acc["duplicate_rows"] == 0
+    keys = s1["answer_keys_identical_across_shuffle"]["base_interleaved_idx"]
+    assert keys["identical_expected_answer"] == keys["items_with_both_copies"] == 190
+
+    head = s1["paired_tests_clean_strict"]["base_interleaved_idx vs base_batched_idx"]
+    assert (head["acc_a"], head["acc_b"], head["a_only"], head["b_only"]) == (47.9, 37.4, 23, 3)
+    assert head["p_exact_mcnemar"] < 1e-4
+    legacy = s1["paired_tests_pooled_380_INVALID"]["base_interleaved_idx vs base_batched_idx"]
+    assert (legacy["acc_a"], legacy["acc_b"]) == (35.0, 27.1)
+
+    mb = audit.muirbench_checks()
+    assert mb["n240_is_subset_of_n720"] is True and mb["overlap"] == 240
+    q3 = mb["tagged_inline_topology"]["qwen3b"]
+    assert q3["all_720"]["n_pair_clusters"] == 179
+    assert q3["added_480_items"]["delta_pp"] > 0

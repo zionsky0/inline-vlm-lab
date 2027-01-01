@@ -2028,7 +2028,7 @@ def _generate_publication_figures(
                 ax2.bar(x2 + shift, ys, width=w2 * 0.92, yerr=[ylo, yhi], capsize=2.5, color=col_b, edgecolor="#334155", linewidth=0.5, label=lbl_b)
             ax2.axhline(0.0, color="#64748b", linewidth=1.0)
             n720_tot = stats["independent_problem_counts"].get("study6_muirbench_expanded_items") or 720
-            ax2.set_title(f"(b) High-Power Expanded MuirBench ($n={n720_tot}$, 95% Cluster CIs)")
+            ax2.set_title(f"(b) Expanded MuirBench ($n={n720_tot}$, includes the $n=240$ items; post hoc)")
             ax2.set_xticks(x2)
             ax2.set_xticklabels([l for _, l in m720_pres], fontsize=8.6)
             ax2.set_ylabel("Accuracy Gain $\\Delta$Acc (pp)")

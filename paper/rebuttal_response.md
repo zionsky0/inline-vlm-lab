@@ -1,5 +1,12 @@
 # Response to Reviewer (ACL/EMNLP-Style Review)
 
+> [!NOTE]
+> **Corrected January 2027.** Two statements in this December 2026 letter were too strong and are fixed below:
+> (1) the `MuirBench-720` expansion was decided after the tagged `n=240` result came out null and contains those 240 items,
+> so its tagged `+7.0 pp` result is post hoc and provisional, not "multiplicity-robust"; and (2) the `PosGap` and
+> `batched_suffix` interventions show the model is sensitive to distance and instruction order, not how much of the natural
+> hoisting penalty each explains. See [`../CHANGELOG_REVIEW.md`](../CHANGELOG_REVIEW.md) and [`../PREREGISTRATION.md`](../PREREGISTRATION.md).
+
 Thank you for the thorough, constructive, and code-level review. Every critique identified a real opportunity to strengthen soundness, causal identification, statistical inference, or scientific framing. Rather than addressing these solely through prose edits, we executed a **49-job controlled revision experiment suite** (`16,630` new evaluations, bringing the repository total to **`37,320` clean evaluations across `140` runs and `15` QLoRA adapters**), hardened and audited the evaluation parsers, upgraded the statistical analysis pipeline, and substantively reframed the manuscript under your suggested title:
 
 > ***When Does Image Interleaving Help? A Controlled Study of Layout, Indexing, and Reasoning in Vision–Language Models***
@@ -12,8 +19,8 @@ All new code, raw JSONL logs (`runs/v6_revision_results/`), statistical outputs 
 
 **Action taken (reframing + decisive new natural-image experiment):**
 - **Reframed as an empirical organizing framework:** We replaced *"Three-Regime Boundary Law"* and emphatic wording (`"universal"`, `"domain-invariant"`, `"eliminates"`, `"absorbs"`) throughout the title, Abstract, Introduction, and Section 7. Zero-error observations are now reported strictly as *zero observed swaps on the evaluated set*.
-- **3× higher-power `MuirBench` expansion ($n=720, K=360$ pairs):** To resolve the underpowered tagged inline estimates from Study 5 ($K=62, p_{\text{clust}} = 0.40$), we scaled balanced 12-task `MuirBench` `3×` to `60/task` (`358` `inline_interleaved` [$K=179$] + `362` `contiguous_gallery` [$K=181$]):
-  - **`Qwen2.5-VL-3B` retains a multiplicity-robust `+7.0 pp` inline-task advantage even WITH explicit `[IMG_k]` tags** (`50.8%` vs. `43.9%`, 95% cluster CI `[+2.2, +11.7]` pp, $p_{\text{clust}} = 0.0077$, surviving 13-test Holm–Bonferroni correction at **$p_{\text{Holm}} = 0.0385$**), and `+15.9 pp` untagged ($p_{\text{clust}} = 0.0001, p_{\text{Holm}} = 0.001$; direct interaction $+12.9$ pp, $p_{\text{inter}} = 0.0005$).
+- **`MuirBench` expansion ($n=720, K=360$ pairs; post hoc):** After the tagged inline estimate from Study 5 came out null ($K=62, p_{\text{clust}} = 0.40$), we enlarged balanced 12-task `MuirBench` to `60/task` (`358` `inline_interleaved` [$K=179$] + `362` `contiguous_gallery` [$K=181$]), keeping the original 240 items:
+  - **`Qwen2.5-VL-3B` shows a `+7.0 pp` inline-task advantage even WITH explicit `[IMG_k]` tags** (`50.8%` vs. `43.9%`, 95% cluster CI `[+2.2, +11.7]` pp, $p_{\text{clust}} = 0.0077$, $p_{\text{Holm}} = 0.0385$; the 480 added items alone give `+8.1 pp`, $p_{\text{clust}} = 0.013$). Because the enlargement followed a null result, this is provisional pending the pre-registered replication. Untagged: `+15.9 pp` ($p_{\text{clust}} = 0.0001, p_{\text{Holm}} = 0.001$; direct interaction $+12.9$ pp, $p_{\text{inter}} = 0.0005$).
   - **`Qwen2.5-VL-7B` closes the `[IMG_k]`-tagged natural-image gap** (`53.9%` vs. `54.2%`, `-0.3 pp`), while all `[IMG_k]`-tagged gallery controls across `3B`, `7B`, and `2.2B` are **TOST-equivalent within `±5.0 pp`** ($p_{\text{TOST}} \in [0.0015, 0.033]$).
 - **Clarified the CoT distinction:** We explicitly separate *zero-shot* CoT from *supervised* CoT QLoRA and run a within-model Direct vs. CoT comparison on identical T4 hardware (see Response 5).
 

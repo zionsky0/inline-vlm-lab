@@ -1,3 +1,10 @@
+> [!CAUTION]
+> **Do not cite these numbers.** This report was auto-generated on 2026-12-14 by pooling all 380 rows
+> per run: 190 original-order problems plus 190 shuffled copies (`permutation_seed = 101`) whose answer
+> keys were never recomputed after the images were re-ordered. The shuffled half is graded against wrong
+> answers. Valid Study 1 numbers use only the 190 original-order rows: see
+> [`../clean_study1_report.md`](../clean_study1_report.md), [`../README.md`](../README.md), and
+> [`../../audit/REVIEWER_CHECKS.md`](../../audit/REVIEWER_CHECKS.md).
 # inline-vlm-lab Experiment Report (`t4_massive_results`)
 
 ## 1. Overall Results (Accuracy, 95% Bootstrap CI, Attribute-Swap Rate & Entropy)

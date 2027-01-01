@@ -41,12 +41,21 @@ def bootstrap_ci(values: Sequence[float], *, n_boot: int = 1000, seed: int = 42)
     return mean_v, lo, hi
 
 
-def _load_eval_jobs(eval_dir: Path) -> dict[str, list[dict[str, Any]]]:
+def _load_eval_jobs(eval_dir: Path, *, include_permuted: bool = False) -> dict[str, list[dict[str, Any]]]:
+    """Load eval logs.
+
+    By default, rows with a non-null `permutation_seed` are dropped. Post-hoc slot shuffling in
+    `compile_conversation` re-orders images without recomputing `expected_answer`, so those rows are
+    graded against stale answer keys (see `runs/t4_massive_results/README.md`). Counterbalanced
+    twins with recomputed answers (Study 2+) carry `permutation_seed = None` and are kept.
+    """
     jobs: dict[str, list[dict[str, Any]]] = {}
     if not eval_dir.is_dir():
         return jobs
     for p in sorted(eval_dir.glob("*.jsonl")):
         rows = [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if not include_permuted:
+            rows = [r for r in rows if r.get("permutation_seed") is None]
         if rows:
             jobs[p.stem] = rows
     return jobs
