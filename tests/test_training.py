@@ -739,3 +739,49 @@ def test_reviewer_audit_reproduces_study1_and_muirbench_accounting() -> None:
     q3 = mb["tagged_inline_topology"]["qwen3b"]
     assert q3["all_720"]["n_pair_clusters"] == 179
     assert q3["added_480_items"]["delta_pp"] > 0
+
+
+def test_prereg_selector_and_confirmatory_analyzer(tmp_path: Path) -> None:
+    from training.suite_v7_prereg import analyze_prereg, select_fresh_inline_pairs
+
+    records = [
+        # Pair 1: unseen, inline_interleaved -> KEEP
+        {"idx": "10", "counterpart_idx": "11", "task": "T1", "question": "Compare <image> with <image>.", "options": ["A", "B"], "n_images": 2},
+        {"idx": "11", "counterpart_idx": "10", "task": "T1", "question": "Compare <image> with <image>.", "options": ["A", "B"], "n_images": 2},
+        # Pair 2: one member seen in 720 -> DROP BOTH
+        {"idx": "20", "counterpart_idx": "21", "task": "T1", "question": "Compare <image> with <image>.", "options": ["A", "B"], "n_images": 2},
+        {"idx": "21", "counterpart_idx": "20", "task": "T1", "question": "Compare <image> with <image>.", "options": ["A", "B"], "n_images": 2},
+        # Pair 3: gallery topology -> DROP BOTH
+        {"idx": "30", "counterpart_idx": "31", "task": "T2", "question": "<image><image> What is this?", "options": ["A", "B"], "n_images": 2},
+        {"idx": "31", "counterpart_idx": "30", "task": "T2", "question": "<image><image> What is this?", "options": ["A", "B"], "n_images": 2},
+    ]
+    picked, summary = select_fresh_inline_pairs(records, excluded_indices={"20"}, max_images=8)
+    assert [records[i]["idx"] for i in picked] == ["10", "11"]
+    assert summary["selected_pairs"] == 1
+
+    # Mock confirmatory analysis (H1 strong inline gain on 3B, H2 exact tie on 7B)
+    exp = tmp_path / "s6"
+    ev = exp / "evals"
+    ev.mkdir(parents=True)
+    for name, fn in [
+        ("s6_qwen3b_interleaved_idx", lambda i: True),
+        ("s6_qwen3b_batched_idx", lambda i: i % 3 == 0),
+        ("s6_qwen7b_interleaved_idx", lambda i: i % 2 == 0),
+        ("s6_qwen7b_batched_idx", lambda i: i % 2 == 0),
+    ]:
+        rows = [
+            {
+                "sample_id": f"muir_{i:04d}",
+                "muir_idx": str(i),
+                "counterpart_idx": str(i + 1 if i % 2 == 0 else i - 1),
+                "task_type": "T1",
+                "exact_match": fn(i),
+            }
+            for i in range(40)
+        ]
+        (ev / f"{name}.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+
+    res = analyze_prereg(exp)
+    assert res["H1_qwen3b"]["supported"] is True
+    assert res["H2_qwen7b"]["supported"] is True
+    assert (exp / "s6_report.md").is_file()
