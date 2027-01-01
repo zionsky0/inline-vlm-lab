@@ -9,7 +9,7 @@ What apps usually send:  [IMG_1] [IMG_2]  "what is this divided by this?"
 What you actually meant: "what is [IMG_2] divided by [IMG_1]?"
 ```
 
-This repo is a small, open study of that one question: if the images stay **inline**, where you put them, does a vision-language model answer better than when they're **hoisted** to the top? And does labelling each image (`[IMG_1]`, `[IMG_2]`, ...) make the difference go away?
+This repo is a small, open study of that one question: if the images stay **inline**, where you put them, does a vision-language model answer better than when they're **hoisted** to the top? And does labelling each image (`[IMG_1]`, `[IMG_2]`, ...) make the difference go away? (Users regularly ask for this exact UI—either inline image chips or `@ref` tags—on forums like the [OpenAI Developer Community](https://community.openai.com/t/feature-request-inline-images-with-contextual-placement-inside-prompts/1392557); `apps/` includes a working inline-chip playground alongside the benchmarks.)
 
 ![MuirBench layout effects](paper/figures/fig3_muirbench_realworld_dissociation.png)
 
